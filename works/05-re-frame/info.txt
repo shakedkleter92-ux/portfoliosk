@@ -1,0 +1,17 @@
+title: Re-Frame
+year: 2025
+category: Visual Design
+role: Visual design
+
+description:
+An experimental interface challenging the concept of "truth" in digital media. Interactive layers of distortion reveal hidden messages.
+
+process:
+
+credits:
+
+links:
+
+videos:
+1 https://vimeo.com/1163953145
+3 https://vimeo.com/1163953098

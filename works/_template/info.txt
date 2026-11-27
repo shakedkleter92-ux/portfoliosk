@@ -1,0 +1,45 @@
+# ============================================================
+#  תבנית לעבודה חדשה
+#  1. מעתיקים את כל התיקייה _template ונותנים לה שם עם מספר:
+#       10-my-new-work
+#     המספר קובע את המיקום בגריד (01 = ראשון).
+#     השם אחרי המספר הוא הכתובת של העבודה באתר (#work/my-new-work).
+#  2. שמים בתיקייה את התמונות:
+#       hero.jpg          <- התמונה שמופיעה בגריד בדף הבית
+#       01-xxx.jpg        <- כל השאר מופיעות בתוך העבודה,
+#       02-xxx.png           לפי סדר השמות (01, 02, 03...)
+#  3. ממלאים את הטקסט למטה. שורות שמתחילות ב-# הן הערות ולא מופיעות באתר.
+#  4. מרעננים את האתר: העבודה מופיעה.
+#     מוחקים תיקייה -> העבודה יורדת מהאתר.
+# ============================================================
+
+title: Project Name
+year: 2026
+
+# אחת משלוש: Visual Design / Digital & Interactive / Creative Technology
+category: Visual Design
+
+# סוג העבודה, שורה אחת קצרה (מופיע מתחת לקטגוריה בגריד)
+role: Branding · Typography
+
+# לעבודת הגמר בלבד: featured: yes
+featured: no
+
+description:
+Write the project description here. It can be one paragraph or several lines.
+
+process:
+Optional: a second paragraph about the process. Leave empty if not needed.
+
+# קרדיטים: כל שורה "שם: ערך"
+credits:
+Collaboration: Name
+Instructor: Name
+
+# לינקים: כל שורה "טקסט הכפתור: כתובת"
+links:
+Live website: https://example.com
+
+# סרטונים מ-Vimeo: מדביקים את הלינק. המספר לפני הלינק = המיקום בין התמונות.
+# לדוגמה "1 https://vimeo.com/123456789" שם את הסרטון ראשון.
+videos:

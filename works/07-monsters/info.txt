@@ -1,0 +1,19 @@
+title: Monsters
+year: 2025
+category: Creative Technology
+role: 3D artist
+
+description:
+A digital archive of procedurally generated creatures. This project explores organic forms and synthetic textures using Blender and Three.js.
+
+process:
+
+credits:
+
+links:
+
+videos:
+1 https://vimeo.com/1163952952
+3 https://vimeo.com/1163953011
+5 https://vimeo.com/1163953039
+7 https://vimeo.com/1163952979

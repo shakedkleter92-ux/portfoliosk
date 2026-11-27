@@ -1,0 +1,20 @@
+title: Clickbait
+year: 2024
+category: Digital & Interactive
+role: UX/UI
+
+description:
+Created in collaboration with Wix, Clickbait is a fictional electro-pop artist with a fully branded digital identity. The project features a responsive website, custom 3D visuals, and themed merchandise, exploring the intersection of branding, web design, and storytelling.
+
+process:
+Creating Clickbait allowed us to invent an entire world — from the artist's sound and image to every touchpoint of their digital presence. The project became a playground for experimentation: chrome textures, glitchy typography, surreal compositions, and bold UI interactions.
+
+credits:
+Collaboration: Omer Shoshan
+Company: Wix
+Instructor: Ronit Raziel
+
+links:
+
+videos:
+1 https://vimeo.com/1163952724

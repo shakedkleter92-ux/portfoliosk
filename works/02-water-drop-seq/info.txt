@@ -1,0 +1,20 @@
+title: Water Drop Seq
+year: 2026
+category: Creative Technology
+role: Sensory research · UX/UI
+
+description:
+This project was developed as part of a sensory research lab focusing on the sense of direction. Rather than navigation, the project explores spatial awareness and orientation through visual and physical experimentation.
+
+process:
+
+credits:
+
+links:
+Try it yourself: https://shakedkleter92-ux.github.io/waterdropsequencer/
+Lab website: https://www.interlab26.com/home-1-1-1-1
+
+videos:
+1 https://vimeo.com/1163956318
+3 https://vimeo.com/1163953761
+6 https://vimeo.com/1163956280

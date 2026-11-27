@@ -1,0 +1,16 @@
+title: WEAR
+year: 2026
+category: Digital & Interactive
+role: Graduation project
+featured: yes
+
+description:
+Graduation project. Full project coming soon.
+
+process:
+
+credits:
+
+links:
+
+videos:

@@ -1,0 +1,17 @@
+title: Vicious Delicious
+year: 2026
+category: Creative Technology
+role: Interactive design · Hand tracking
+
+description:
+An interactive tribute to Vicious Delicious (2007) by Infected Mushroom, where users control music playback and visuals through real-time hand gestures, turning the album into a performative experience.
+
+process:
+
+credits:
+
+links:
+
+videos:
+1 https://vimeo.com/1163953273
+2 https://vimeo.com/1163953230

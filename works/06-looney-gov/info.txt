@@ -1,0 +1,16 @@
+title: Looney Gov
+year: 2026
+category: Digital & Interactive
+role: Interactive design · UX/UI
+
+description:
+A humorous and critical interactive remix that blends Looney Tunes characters with the Israeli government, using playfulness to comment on politics, power, and media culture.
+
+process:
+
+credits:
+
+links:
+
+videos:
+1 https://vimeo.com/1163952661
