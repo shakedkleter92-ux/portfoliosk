@@ -15,3 +15,22 @@ links:
 videos:
 
 captions:
+01.png: The complete pixel-art collection, illustrated by hand in Aseprite. Inspired by Haifa's iconic landmarks, the icons form one series that speaks a single visual language.
+color and logo.png: The color palette, and the university logo adapted into my pixel-art style.
+inspo.png: Inspiration: real Haifa landmarks, including the Central Bus Station, the university, the cable car, Madatech, the Carmelit, the port, the Dagon silo, the oceanographic research institute and the city's wild boars.
+mockaps/00.png: White T-shirt
+mockaps/000.png: Navy T-shirt
+mockaps/01.png: T-shirt, front and back
+mockaps/02.png: Sweatshirt, front and back
+mockaps/03.png: Beach towel
+mockaps/04.png: Towel
+mockaps/05.png: Tote bag
+mockaps/06.png: Key chains
+mockaps/08.png: Enamel pins
+mockaps/09.png: Stickers
+mockaps/10.png: Sticker sheets
+mockaps/11.png: Notebooks
+mockaps/12.png: T-shirt
+mockaps/13.png: Corduroy cap
+mockaps/14.png: Navy cap
+mockaps/15.png: Black cap

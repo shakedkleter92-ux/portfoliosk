@@ -15,3 +15,10 @@ Try it yourself: https://shakedkleter92-ux.github.io/LooneyGov/
 
 videos:
 1 https://vimeo.com/1163952661
+
+captions:
+hero.png: The opening screen.
+2: A simulation of the interface itself.
+01.png: The process: I first illustrated the politicians, then used a node-based workflow with prompts to merge them with elements of Looney Tunes characters.
+02.png: A screenshot from the interface.
+03.png: The code behind the interface.

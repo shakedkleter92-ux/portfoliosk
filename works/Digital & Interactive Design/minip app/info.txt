@@ -17,3 +17,11 @@ Try the app: https://shakedkleter92-ux.github.io/mini-p/
 videos:
 
 captions:
+hero.png: The app's opening screen.
+02.mp4: App walkthrough: how to use it, and every feature it offers.
+03.png: The thermal printer the app was built for.
+04.mp4: The minip logo and its animations.
+05.jpg: Shipping labels on tin cans.
+06.jpg: Product label for a chocolate tin.
+07.jpg: Printed note and to-do stickers in a notebook.
+08.jpg: Product labels on food containers.

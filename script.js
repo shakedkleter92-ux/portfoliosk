@@ -587,9 +587,11 @@ function renderProject(work) {
         links.appendChild(el('a', { href, target: '_blank', rel: 'noopener', text: `${label} ↗` }));
     }
 
-    const idx = WORKS.indexOf(work);
-    const prev = WORKS[(idx - 1 + WORKS.length) % WORKS.length];
-    const next = WORKS[(idx + 1) % WORKS.length];
+    // prev / next stay inside the work's own category, and wrap round at its ends
+    const same = WORKS.filter((w) => w.category === work.category);
+    const idx = same.indexOf(work);
+    const prev = same[(idx - 1 + same.length) % same.length];
+    const next = same[(idx + 1) % same.length];
     $('#project-prev').href = `#work/${prev.slug}`;
     $('#project-prev').textContent = '← Prev project';
     $('#project-prev').title = prev.title;
@@ -598,6 +600,23 @@ function renderProject(work) {
     $('#project-next').title = next.title;
 
     buildGallery(work);
+    sizeNote(work);
+}
+
+// reserve room for this work's longest caption (measured with the real text)
+function sizeNote(work) {
+    const note = $('#media-note'), line = note.querySelector('.media-note-line');
+    const num = $('#media-note-num'), text = $('#media-note-text');
+    const total = work.media.length;
+    let tallest = 0;
+    note.style.removeProperty('--note-h');
+    work.media.forEach((_, i) => {
+        num.textContent = `${pad(i + 1)} / ${pad(total)}`;
+        text.textContent = (work.captions || {})[i + 1] || '';
+        tallest = Math.max(tallest, line.offsetHeight);
+    });
+    num.textContent = text.textContent = '';
+    if (tallest) note.style.setProperty('--note-h', `${tallest}px`);
 }
 
 function buildGallery(work) {
@@ -681,11 +700,21 @@ function layoutGallery() {
     const maxRows = Math.max(1, Math.floor((H + GAP) / (size + GAP)));
 
     // a block a little wider than tall, with room for the empty places
-    // (big works leave fewer places empty, so they scroll less)
-    const want = n < 2 ? n : Math.ceil(n / (n > G_REF * 1.5 ? 0.85 : G_EMPTY));
+    // (big works leave fewer places empty, so they scroll less).
+    // lead: yes in info.txt -> the first item sits alone in the top row, the rest below
+    const lead = current.work.lead && n > 1;
+    const rest = lead ? n - 1 : n;
+    const want = rest < 2 ? rest : Math.ceil(rest / (rest > G_REF * 1.5 ? 0.85 : G_EMPTY));
+    const avail = Math.max(1, maxRows - (lead ? 1 : 0)); // rows that fit on screen, below a lead
     let cols = Math.min(maxCols, Math.max(1, Math.round(Math.sqrt(want * 1.6))));
     let rows = Math.ceil(want / cols);
-    if (rows > maxRows) { cols = maxCols; rows = Math.ceil(want / cols); } // too many: full width, and scroll
+    if (rows > avail) {
+        cols = maxCols;
+        // everything should be seen: use the whole visible block, leaving fewer places
+        // empty; only if even a full block can't hold them all does the gallery scroll
+        rows = rest <= cols * avail ? avail : Math.ceil(want / cols);
+    }
+    if (lead) rows += 1;
     gallery.rows = rows;
     gallery.cols = cols;
 
@@ -697,12 +726,14 @@ function layoutGallery() {
     if (kept && kept.rows === rows && kept.cols === cols) order = kept.order;
     else {
         const chosen = new Set();
-        if (n >= 2 && rows > 1) {
-            chosen.add(Math.floor(Math.random() * cols));
+        const first = lead ? cols : 0; // with a lead, the others start on the second row
+        if (lead) chosen.add(Math.floor((cols - 1) / 2)); // the lead: alone, in the middle of the top row
+        if (rest >= 2 && rows - (lead ? 1 : 0) > 1) {
+            chosen.add(first + Math.floor(Math.random() * cols));
             chosen.add((rows - 1) * cols + Math.floor(Math.random() * cols));
         }
-        const rest = shuffle([...Array(cells).keys()].filter((c) => !chosen.has(c)));
-        while (chosen.size < Math.min(n, cells)) chosen.add(rest.pop());
+        const pool = shuffle([...Array(cells).keys()].filter((c) => c >= first && !chosen.has(c)));
+        while (chosen.size < Math.min(n, cells)) chosen.add(pool.pop());
         order = [...chosen].sort((a, b) => a - b);
         gallery.layouts[current.work.slug] = { rows, cols, order };
     }
@@ -828,7 +859,7 @@ function showFocus(item) {
     // number + caption go to the text column, under the work's description
     const caption = (work.captions || {})[i + 1];
     $('#media-note-num').textContent = `${pad(i + 1)} / ${pad(work.media.length)}`;
-    $('#media-note-text').textContent = caption || '';
+    typeText($('#media-note-text'), caption || '');
     $('#media-note').classList.add('is-on');
 
     const focus = el('div', { class: 'g-focus' }, [el('div', { class: 'g-focus-media' }, [media])]);
@@ -839,6 +870,20 @@ function showFocus(item) {
     focus.classList.add('is-open');
     setRect(focus, focusRect(item.ratio));
     item.focus = focus;
+}
+
+// the caption types itself in, a few letters at a time, so the change is noticed
+let typing = 0;
+function typeText(node, text) {
+    clearInterval(typing);
+    node.textContent = '';
+    if (!text) return;
+    let n = 0;
+    typing = setInterval(() => {
+        n = Math.min(text.length, n + 2);
+        node.textContent = text.slice(0, n);
+        if (n >= text.length) clearInterval(typing);
+    }, 18);
 }
 
 // ---------- SOUND ----------

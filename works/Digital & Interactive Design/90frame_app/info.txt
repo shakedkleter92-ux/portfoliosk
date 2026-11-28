@@ -17,3 +17,16 @@ Try the app: https://shakedkleter92-ux.github.io/frame90/frame.html
 videos:
 
 captions:
+2walkthrogh.mp4: App walkthrough: using 90frame.
+8walkthrogh.mp4: App walkthrough: using 90frame.
+10walkthrogh.mp4: App walkthrough: using 90frame.
+3.mp4: Mood footage with the 90frame branding.
+6.mp4: Mood footage with the 90frame branding.
+9.mp4: Mood footage with the 90frame branding.
+11.mp4: Mood footage with the 90frame branding.
+13.mp4: Mood footage with the 90frame branding.
+4.mp4: The app's filters applied to video.
+7.mp4: The app's filters applied to video.
+12.mp4: The app's filters applied to video.
+14.mp4: Polaroid mode: simulated instant photos.
+15.mp4: Photo booth mode, one of the options in the interface.

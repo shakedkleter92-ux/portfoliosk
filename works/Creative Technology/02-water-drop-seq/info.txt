@@ -3,6 +3,8 @@ year: 2026
 category: Creative Technology
 role: Sensory research · UX/UI
 featured: yes
+cover: https://vimeo.com/1163956318
+lead: https://vimeo.com/1163956318
 
 description:
 This project was developed as part of a sensory research lab focusing on the sense of direction. Rather than navigation, the project explores spatial awareness and orientation through visual and physical experimentation.
@@ -19,3 +21,17 @@ videos:
 1 https://vimeo.com/1163956318
 3 https://vimeo.com/1163953761
 6 https://vimeo.com/1163956280
+
+captions:
+hero.jpg: The first exercise, Zoom In / Zoom Out: I chose ink and water as my material, and each time blew a little more air on a drop of ink and water. That growing force was my way of zooming in and out.
+04-2.JPEG: A poster that asks you to come closer: I took the shapes I had made and manipulated each one differently (rotating, flipping, mirroring) to create a whole series of new symbols.
+4.mp4: Viewers at the presentation trying my initial process: dripping drops of ink and water, then blowing on them.
+05-3.JPG: The hands-on setup at the project presentation.
+07-5.JPEG: The hands-on setup for trying the process.
+08-6.JPG: Viewers trying the process at the presentation.
+09-7.JPEG: Running the interface from the computer.
+10-8.JPEG: The interactive interface for playing sequences.
+11-9.JPEG: The final output: a sequence the user plays with the symbols in the interface is sent as a command to the machine, which creates it as a visual sequence on a piece of fabric.
+12-10.JPEG: The machine I built: an Arduino connected to a pump and a valve releases measured amounts of ink, like musical notes, following the user's command from the computer.
+13-11.JPG: The final output beside the first experiment it all began with.
+poster 50_70.png: The full poster for the research lab's second exercise, Zoom In: I took the shapes I had made and manipulated each one differently (rotating, flipping, mirroring) to create a whole series of new symbols.

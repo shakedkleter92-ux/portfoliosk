@@ -5,6 +5,7 @@ window.WORKS = [
     "slug": "looney-gov",
     "category": "digital",
     "featured": false,
+    "lead": false,
     "title": "Looney Gov",
     "year": "2026",
     "role": "Interactive design · UX/UI",
@@ -23,20 +24,27 @@ window.WORKS = [
     ],
     "clips": {},
     "media": [
+      "works/_web/06-looney-gov/hero.png",
       {
         "vimeo": "1163952661"
       },
       "works/_web/06-looney-gov/01.png",
-      "works/_web/06-looney-gov/02-Screenshot 2026-02-02 at 15.23.58.png",
-      "works/_web/06-looney-gov/03-Screenshot 2026-02-02 at 15.30.40.png",
-      "works/_web/06-looney-gov/05-Screenshot 2026-02-02 at 16.09.22.png"
+      "works/_web/06-looney-gov/02.png",
+      "works/_web/06-looney-gov/03.png"
     ],
-    "captions": {}
+    "captions": {
+      "1": "The opening screen.",
+      "2": "A simulation of the interface itself.",
+      "3": "The process: I first illustrated the politicians, then used a node-based workflow with prompts to merge them with elements of Looney Tunes characters.",
+      "4": "A screenshot from the interface.",
+      "5": "The code behind the interface."
+    }
   },
   {
     "slug": "wear",
     "category": "creative",
     "featured": true,
+    "lead": false,
     "title": "WEAR",
     "year": "2026",
     "role": "Graduation project",
@@ -100,6 +108,7 @@ window.WORKS = [
     "slug": "water-drop-seq",
     "category": "creative",
     "featured": true,
+    "lead": true,
     "title": "Water Drop Seq",
     "year": "2026",
     "role": "Sensory research · UX/UI",
@@ -110,45 +119,59 @@ window.WORKS = [
       "Try it yourself": "https://shakedkleter92-ux.github.io/waterdropsequencer/",
       "Lab website": "https://www.interlab26.com/home-1-1-1-1"
     },
-    "thumb": null,
-    "thumbVideo": "works/_thumbs/water-drop-seq.mp4",
-    "thumbVimeo": null,
-    "coverClips": [
-      "works/_thumbs/water-drop-seq.mp4"
+    "thumb": "works/_thumbs/water-drop-seq.jpg",
+    "thumbVideo": null,
+    "thumbVimeo": "1163956318",
+    "coverClips": [],
+    "coverVimeos": [
+      "1163956318"
     ],
-    "coverVimeos": [],
     "clips": {
       "works/_web/Creative Technology/02-water-drop-seq/4.mp4": "works/_thumbs/water-drop-seq.mp4"
     },
     "media": [
-      "works/_web/Creative Technology/02-water-drop-seq/hero.jpg",
       {
         "vimeo": "1163956318"
       },
-      "works/_web/Creative Technology/02-water-drop-seq/02-1.JPG",
+      "works/_web/Creative Technology/02-water-drop-seq/hero.jpg",
+      "works/_web/Creative Technology/02-water-drop-seq/04-2.JPEG",
       {
         "vimeo": "1163953761"
       },
-      "works/_web/Creative Technology/02-water-drop-seq/04-2.JPEG",
       "works/_web/Creative Technology/02-water-drop-seq/4.mp4",
+      "works/_web/Creative Technology/02-water-drop-seq/05-3.JPG",
       {
         "vimeo": "1163956280"
       },
-      "works/_web/Creative Technology/02-water-drop-seq/05-3.JPG",
       "works/_web/Creative Technology/02-water-drop-seq/07-5.JPEG",
       "works/_web/Creative Technology/02-water-drop-seq/08-6.JPG",
       "works/_web/Creative Technology/02-water-drop-seq/09-7.JPEG",
       "works/_web/Creative Technology/02-water-drop-seq/10-8.JPEG",
       "works/_web/Creative Technology/02-water-drop-seq/11-9.JPEG",
       "works/_web/Creative Technology/02-water-drop-seq/12-10.JPEG",
-      "works/_web/Creative Technology/02-water-drop-seq/13-11.JPG"
+      "works/_web/Creative Technology/02-water-drop-seq/13-11.JPG",
+      "works/_web/Creative Technology/02-water-drop-seq/poster 50_70.png"
     ],
-    "captions": {}
+    "captions": {
+      "2": "The first exercise, Zoom In / Zoom Out: I chose ink and water as my material, and each time blew a little more air on a drop of ink and water. That growing force was my way of zooming in and out.",
+      "3": "A poster that asks you to come closer: I took the shapes I had made and manipulated each one differently (rotating, flipping, mirroring) to create a whole series of new symbols.",
+      "5": "Viewers at the presentation trying my initial process: dripping drops of ink and water, then blowing on them.",
+      "6": "The hands-on setup at the project presentation.",
+      "8": "The hands-on setup for trying the process.",
+      "9": "Viewers trying the process at the presentation.",
+      "10": "Running the interface from the computer.",
+      "11": "The interactive interface for playing sequences.",
+      "12": "The final output: a sequence the user plays with the symbols in the interface is sent as a command to the machine, which creates it as a visual sequence on a piece of fabric.",
+      "13": "The machine I built: an Arduino connected to a pump and a valve releases measured amounts of ink, like musical notes, following the user's command from the computer.",
+      "14": "The final output beside the first experiment it all began with.",
+      "15": "The full poster for the research lab's second exercise, Zoom In: I took the shapes I had made and manipulated each one differently (rotating, flipping, mirroring) to create a whole series of new symbols."
+    }
   },
   {
     "slug": "music-live-reactive",
     "category": "creative",
     "featured": true,
+    "lead": false,
     "title": "Music Live Reactive",
     "year": "2026",
     "role": "Creative coding · Interactive design",
@@ -198,6 +221,7 @@ window.WORKS = [
     "slug": "interactive-album",
     "category": "creative",
     "featured": true,
+    "lead": false,
     "title": "Vicious Delicious",
     "year": "2026",
     "role": "Interactive design · Hand tracking",
@@ -231,6 +255,7 @@ window.WORKS = [
     "slug": "monsters",
     "category": "creative",
     "featured": false,
+    "lead": false,
     "title": "Monsters",
     "year": "2025",
     "role": "3D artist",
@@ -273,6 +298,7 @@ window.WORKS = [
     "slug": "particle-systems",
     "category": "creative",
     "featured": false,
+    "lead": false,
     "title": "Particle Systems",
     "year": "2026",
     "role": "Creative coding · Interactive experiments",
@@ -302,6 +328,7 @@ window.WORKS = [
     "slug": "spacetech",
     "category": "digital",
     "featured": false,
+    "lead": true,
     "title": "Spacetech",
     "year": "2025",
     "role": "Game interface",
@@ -321,24 +348,38 @@ window.WORKS = [
       {
         "vimeo": "1163953071"
       },
-      "works/_web/Digital & Interactive Design/04-spacetech/02-logo.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/03-Screenshot 2025-06-24 at 15.36.10.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/04-Screenshot 2025-06-24 at 15.36.18.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/05-Screenshot 2025-06-24 at 15.36.28.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/06-Screenshot 2025-06-24 at 15.37.18.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/07-Screenshot 2025-06-24 at 15.37.29.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/08-Screenshot 2025-06-24 at 15.37.43.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/09-Screenshot 2025-06-24 at 15.37.52.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/10-Screenshot 2025-06-24 at 15.38.01.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/11-Screenshot 2025-06-24 at 15.38.14.png",
-      "works/_web/Digital & Interactive Design/04-spacetech/12-backgrond_clean.jpeg"
+      "works/_web/Digital & Interactive Design/04-spacetech/01.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/02.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/03.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/04.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/05.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/06.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/08.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/09.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/10.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/11.png",
+      "works/_web/Digital & Interactive Design/04-spacetech/12.jpeg"
     ],
-    "captions": {}
+    "captions": {
+      "1": "A live simulation of the game being played.",
+      "2": "Opening screen.",
+      "3": "The logo.",
+      "4": "A battle level against an alien, played with attack cards.",
+      "5": "Victory screen.",
+      "6": "Transition between levels.",
+      "7": "Transition between levels.",
+      "8": "Another alien.",
+      "9": "The boss alien.",
+      "10": "Game over screen.",
+      "11": "UI screen.",
+      "12": "Background screen."
+    }
   },
   {
     "slug": "re-frame",
     "category": "digital",
     "featured": false,
+    "lead": false,
     "title": "Re-Frame",
     "year": "2025",
     "role": "Visual design",
@@ -373,6 +414,7 @@ window.WORKS = [
     "slug": "clickbait",
     "category": "digital",
     "featured": false,
+    "lead": false,
     "title": "Clickbait",
     "year": "2024",
     "role": "UX/UI",
@@ -410,6 +452,7 @@ window.WORKS = [
     "slug": "90frame-app",
     "category": "digital",
     "featured": true,
+    "lead": false,
     "title": "90frame",
     "year": "2026",
     "role": "UX/UI · App development",
@@ -462,12 +505,27 @@ window.WORKS = [
       "works/_web/Digital & Interactive Design/90frame_app/14.mp4",
       "works/_web/Digital & Interactive Design/90frame_app/15.mp4"
     ],
-    "captions": {}
+    "captions": {
+      "1": "App walkthrough: using 90frame.",
+      "6": "App walkthrough: using 90frame.",
+      "8": "App walkthrough: using 90frame.",
+      "2": "Mood footage with the 90frame branding.",
+      "4": "Mood footage with the 90frame branding.",
+      "7": "Mood footage with the 90frame branding.",
+      "9": "Mood footage with the 90frame branding.",
+      "11": "Mood footage with the 90frame branding.",
+      "3": "The app's filters applied to video.",
+      "5": "The app's filters applied to video.",
+      "10": "The app's filters applied to video.",
+      "12": "Polaroid mode: simulated instant photos.",
+      "13": "Photo booth mode, one of the options in the interface."
+    }
   },
   {
     "slug": "minip-app",
     "category": "digital",
     "featured": true,
+    "lead": false,
     "title": "minip",
     "year": "2026",
     "role": "UX/UI · App development",
@@ -499,7 +557,16 @@ window.WORKS = [
       "works/_web/Digital & Interactive Design/minip app/07.jpg",
       "works/_web/Digital & Interactive Design/minip app/08.jpg"
     ],
-    "captions": {}
+    "captions": {
+      "1": "The app's opening screen.",
+      "2": "App walkthrough: how to use it, and every feature it offers.",
+      "3": "The thermal printer the app was built for.",
+      "4": "The minip logo and its animations.",
+      "5": "Shipping labels on tin cans.",
+      "6": "Product label for a chocolate tin.",
+      "7": "Printed note and to-do stickers in a notebook.",
+      "8": "Product labels on food containers."
+    }
   },
   {
     "slug": "eco-ego",
@@ -582,17 +649,18 @@ window.WORKS = [
     "captions": {}
   },
   {
-    "slug": "free-type",
+    "slug": "atomic-font",
     "category": "visual",
     "featured": false,
-    "title": "Free Type",
+    "lead": false,
+    "title": "Atomic Font",
     "year": "2025",
-    "role": "Typography design",
-    "desc": "An experimental typography project combining ready-made letterforms from aerial agricultural imagery and a custom grid-based type system, resulting in the creation of the \"Atomic Font.\"",
-    "process": "",
+    "role": "Experimental typography · Type design",
+    "desc": "An experimental typeface built on a circular grid, using quarter-circle elements to construct a modular system of letterforms. Inspired by the atmosphere of war in Israel, the project explores the visual language of fragmentation and explosion through a series of dynamic letter compositions and a type specimen poster.",
+    "process": "Developed as part of a typography course exercise focused on creating an original grid system and defining rules for constructing and connecting letterforms within it.",
     "credits": {},
     "links": {},
-    "thumb": "works/_thumbs/free-type.jpg",
+    "thumb": "works/_thumbs/atomic-font.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163952898",
     "coverClips": [],
@@ -602,22 +670,52 @@ window.WORKS = [
     ],
     "clips": {},
     "media": [
+      "works/_web/Visual Design/08-atomic-font/01.jpg",
       {
         "vimeo": "1163952898"
       },
-      "works/_web/Visual Design/08-free-type/02-final_explosion_font_22.jpg",
-      "works/_web/Visual Design/08-free-type/03-alphabet.png",
       {
         "vimeo": "1163952917"
-      },
-      "works/_web/Visual Design/08-free-type/05-poster.png"
+      }
     ],
-    "captions": {}
+    "captions": {
+      "1": "Type specimen poster for the Atomic Font.",
+      "2": "Motion study: the Hebrew word for \"crash!\", animated with the font's letter system.",
+      "3": "Motion study: the Hebrew word for \"boom!\", animated with the font's letter system."
+    }
+  },
+  {
+    "slug": "aerial-type",
+    "category": "visual",
+    "featured": false,
+    "lead": false,
+    "title": "Man Is a Tree of the Field",
+    "year": "2025",
+    "role": "Experimental typography · Visual design",
+    "desc": "An experimental type design project exploring the relationship between landscape and typography. Using aerial photographs of agricultural fields in Israel, I identified letterforms within paths formed around the fields and transformed them into a custom typeface, later used to create a poster.",
+    "process": "Created as part of a typography course exercise exploring ready-made materials as a starting point for developing new typographic systems. Aerial imagery sourced from Google Earth served as the foundation for the letterform collection.",
+    "credits": {},
+    "links": {},
+    "thumb": "works/_thumbs/aerial-type.jpg",
+    "thumbVideo": null,
+    "thumbVimeo": null,
+    "coverClips": [],
+    "coverVimeos": [],
+    "clips": {},
+    "media": [
+      "works/_web/Visual Design/09-aerial-type/001.png",
+      "works/_web/Visual Design/09-aerial-type/002.png"
+    ],
+    "captions": {
+      "1": "The full typeface: every letter from Aleph to Tav, final forms included.",
+      "2": "A poster set in the typeface, spelling the well-known Hebrew phrase \"Man is a tree of the field\"."
+    }
   },
   {
     "slug": "haifa-uni-branding",
     "category": "visual",
     "featured": false,
+    "lead": false,
     "title": "Haifa Uni Branding",
     "year": "2026",
     "role": "Visual identity · Pixel art",
@@ -632,6 +730,7 @@ window.WORKS = [
     "coverVimeos": [],
     "clips": {},
     "media": [
+      "works/_web/Visual Design/haifa uni branding/01.png",
       "works/_web/Visual Design/haifa uni branding/color and logo.png",
       "works/_web/Visual Design/haifa uni branding/inspo.png",
       "works/_web/Visual Design/haifa uni branding/mockaps/00.png",
@@ -649,31 +748,35 @@ window.WORKS = [
       "works/_web/Visual Design/haifa uni branding/mockaps/12.png",
       "works/_web/Visual Design/haifa uni branding/mockaps/13.png",
       "works/_web/Visual Design/haifa uni branding/mockaps/14.png",
-      "works/_web/Visual Design/haifa uni branding/mockaps/15.png",
-      "works/_web/Visual Design/haifa uni branding/mockaps/Gemini_Generated_Image_e64yize64yize64y.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/01.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/bahaim.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/bazan.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/cabletrain.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/carmalit.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/dagon.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/gov.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/madatek.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/merkazit_old.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/pig.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/port.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/sea_center.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/stairs.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/stela.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/talpiot.png",
-      "works/_web/Visual Design/haifa uni branding/pixelart_graphics/uni.png"
+      "works/_web/Visual Design/haifa uni branding/mockaps/15.png"
     ],
-    "captions": {}
+    "captions": {
+      "1": "The complete pixel-art collection, illustrated by hand in Aseprite. Inspired by Haifa's iconic landmarks, the icons form one series that speaks a single visual language.",
+      "2": "The color palette, and the university logo adapted into my pixel-art style.",
+      "3": "Inspiration: real Haifa landmarks, including the Central Bus Station, the university, the cable car, Madatech, the Carmelit, the port, the Dagon silo, the oceanographic research institute and the city's wild boars.",
+      "4": "White T-shirt",
+      "5": "Navy T-shirt",
+      "6": "T-shirt, front and back",
+      "7": "Sweatshirt, front and back",
+      "8": "Beach towel",
+      "9": "Towel",
+      "10": "Tote bag",
+      "11": "Key chains",
+      "12": "Enamel pins",
+      "13": "Stickers",
+      "14": "Sticker sheets",
+      "15": "Notebooks",
+      "16": "T-shirt",
+      "17": "Corduroy cap",
+      "18": "Navy cap",
+      "19": "Black cap"
+    }
   },
   {
     "slug": "hand-ilusrtitad-teqnics",
     "category": "visual",
     "featured": false,
+    "lead": false,
     "title": "Hand Illustration Techniques",
     "year": "2026",
     "role": "Printmaking · Stop motion",

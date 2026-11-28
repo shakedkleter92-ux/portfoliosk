@@ -312,15 +312,38 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
 .project-process { color: #555; }
 
 /* the hovered image's number + caption */
+/* one run of text: ■ 03 / 19  then the caption straight after it, in red */
+/* as tall as this work's longest caption (script.js), the line centred in it,
+   so the space above and below is the same and nothing jumps between images */
 .media-note {
-    display: grid;
-    gap: 4px;
-    min-height: 3.5em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--note-h, 1.5em);
     opacity: 0;
     transition: opacity 0.3s var(--ease);
 }
 .media-note.is-on { opacity: 1; transition-delay: 0.15s; }
-.media-note-num { color: var(--muted); font-size: 11px; letter-spacing: var(--ls); }
+.media-note-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 10px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: var(--ls);
+}
+/* the same blinking red square as in the header: something just appeared */
+.media-note-num::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--glow);
+    box-shadow: var(--glow-shadow);
+    animation: blink 1.6s steps(1, end) infinite;
+}
+.media-note-text { display: inline; color: var(--glow); }
+.media-note-sound { display: block; margin-top: 4px; }
 .media-note-sound { color: var(--glow); text-shadow: var(--glow-shadow); font-size: 11px; text-transform: uppercase; letter-spacing: var(--ls); }
 
 .project-credits {

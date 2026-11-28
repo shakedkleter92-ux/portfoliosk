@@ -1,0 +1,19 @@
+title: Man Is a Tree of the Field
+year: 2025
+role: Experimental typography · Visual design
+
+description:
+An experimental type design project exploring the relationship between landscape and typography. Using aerial photographs of agricultural fields in Israel, I identified letterforms within paths formed around the fields and transformed them into a custom typeface, later used to create a poster.
+
+process:
+Created as part of a typography course exercise exploring ready-made materials as a starting point for developing new typographic systems. Aerial imagery sourced from Google Earth served as the foundation for the letterform collection.
+
+credits:
+
+links:
+
+videos:
+
+captions:
+001.png: The full typeface: every letter from Aleph to Tav, final forms included.
+002.png: A poster set in the typeface, spelling the well-known Hebrew phrase "Man is a tree of the field".

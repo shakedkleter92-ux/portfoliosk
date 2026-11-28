@@ -2,6 +2,7 @@ title: Spacetech
 year: 2025
 category: Digital & Interactive
 role: Game interface
+lead: yes
 
 description:
 A retro-futuristic pixel art game interface. Designed to simulate the control panel of a deep-space mining vessel.
@@ -14,3 +15,17 @@ links:
 
 videos:
 1 https://vimeo.com/1163953071
+
+captions:
+1: A live simulation of the game being played.
+01.png: Opening screen.
+02.png: The logo.
+03.png: A battle level against an alien, played with attack cards.
+04.png: Victory screen.
+05.png: Transition between levels.
+06.png: Transition between levels.
+08.png: Another alien.
+09.png: The boss alien.
+10.png: Game over screen.
+11.png: UI screen.
+12.jpeg: Background screen.

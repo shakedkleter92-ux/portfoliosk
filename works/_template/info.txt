@@ -49,6 +49,7 @@ videos:
 
 # כיתוב לכל תמונה (נפתח בריחוף מעל התמונה בגלריה):
 # "מספר: טקסט" (המספר = המקום בגלריה) או "שם-קובץ: טקסט"
+# קובץ בתוך תיקייה פנימית: "mockups/poster.png: טקסט"
 captions:
 1: Caption for the first image
 05-poster.png: Caption for this file

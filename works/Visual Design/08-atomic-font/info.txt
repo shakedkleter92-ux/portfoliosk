@@ -1,0 +1,22 @@
+title: Atomic Font
+year: 2025
+role: Experimental typography · Type design
+
+description:
+An experimental typeface built on a circular grid, using quarter-circle elements to construct a modular system of letterforms. Inspired by the atmosphere of war in Israel, the project explores the visual language of fragmentation and explosion through a series of dynamic letter compositions and a type specimen poster.
+
+process:
+Developed as part of a typography course exercise focused on creating an original grid system and defining rules for constructing and connecting letterforms within it.
+
+credits:
+
+links:
+
+videos:
+2 https://vimeo.com/1163952898
+3 https://vimeo.com/1163952917
+
+captions:
+01.jpg: Type specimen poster for the Atomic Font.
+2: Motion study: the Hebrew word for "crash!", animated with the font's letter system.
+3: Motion study: the Hebrew word for "boom!", animated with the font's letter system.

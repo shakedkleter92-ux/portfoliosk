@@ -48,7 +48,7 @@ CATEGORY_NAMES = {
     'creative': 'creative', 'creative technology': 'creative', 'creative tech': 'creative',
 }
 
-SINGLE_KEYS = {'title', 'year', 'category', 'role', 'featured', 'split'}
+SINGLE_KEYS = {'title', 'year', 'category', 'role', 'featured', 'split', 'lead', 'cover'}
 BLOCK_KEYS = {'description', 'process', 'credits', 'links', 'videos', 'captions'}
 
 
@@ -229,21 +229,6 @@ def build():
         for pos, vid in sorted(placed, key=lambda x: x[0]):
             media.insert(max(0, min(pos - 1, len(media))) if pos else 0, {'vimeo': vid})
 
-        # captions: "3: text" (the 3rd image in the gallery) or "poster.png: text"
-        captions = {}
-        for line in info['captions']:
-            if ': ' not in line:
-                continue
-            ref, text = (part.strip() for part in line.split(': ', 1))
-            if ref.isdigit():
-                captions[str(int(ref))] = text
-            else:
-                pos = next((i for i, m in enumerate(media) if isinstance(m, str) and Path(m).name.lower() == ref.lower()), None)
-                if pos is None:
-                    problems.append(f'{folder.name}: caption for "{ref}" — no such file in the gallery')
-                else:
-                    captions[str(pos + 1)] = text
-
         if not hero:
             hero = next((f for f in files if is_img(f)), None) or next((f for f in files if is_vid(f)), None)
         if not hero and not media:
@@ -270,6 +255,18 @@ def build():
         all_clips = [make_video_thumb(f, slug if i == 0 else f'{slug}-{i + 1}') for i, f in enumerate(video_files)]
         gallery_clips = {web_copy(f): c for f, c in zip(video_files, all_clips)}
         clips = all_clips[:COVER_CLIPS]
+
+        # "cover: <vimeo link or file name>" in info.txt picks the cover: that one plays alone
+        chosen = str(info.get('cover', '')).strip()
+        chosen_vimeo = re.search(r'(\d{6,})', chosen).group(1) if re.search(r'vimeo\.com\S*?(\d{6,})', chosen) else None
+        chosen_file = next((f for f in video_files if chosen and f.relative_to(folder).as_posix().lower() == chosen.lower()), None)
+        if chosen_vimeo:
+            clips, vimeos = [], [chosen_vimeo]
+        elif chosen_file:
+            clips = [make_video_thumb(chosen_file, slug if video_files.index(chosen_file) == 0 else f'{slug}-{video_files.index(chosen_file) + 1}')]
+        elif chosen:
+            problems.append(f'{folder.name}: cover "{chosen}" not found')
+
         if clips:
             thumb_video = clips[0]
         elif vimeos:
@@ -277,14 +274,55 @@ def build():
         if hero and is_img(hero):
             if thumb_video:
                 media.insert(0, web_copy(hero))   # not the cover any more: keep it in the gallery
-                captions = {str(int(k) + 1): v for k, v in captions.items()}
             else:
                 thumb = make_thumb(hero, slug)   # the cover, or the still under a Vimeo cover
+                if chosen:
+                    media.insert(0, web_copy(hero))   # a cover was picked by hand: the hero stays in the gallery
+
+        # "lead: yes" -> the first item sits alone in the gallery's top row;
+        # "lead: <vimeo link or file name>" -> that item moves to the front and sits there
+        lead_value = str(info.get('lead', '')).strip()
+        lead = lead_value.lower() in {'yes', 'true', '1'}
+        if lead_value and not lead:
+            vid = re.search(r'vimeo\.com\S*?(\d{6,})', lead_value)
+            pick = next((m for m in media if (vid and isinstance(m, dict) and m['vimeo'] == vid.group(1)) or
+                         (not vid and isinstance(m, str) and m.lower().endswith('/' + lead_value.lower()))), None)
+            if pick is not None:
+                media.remove(pick)
+                media.insert(0, pick)
+                lead = True
+            else:
+                problems.append(f'{folder.name}: lead "{lead_value}" not found')
+
+        # a hero image that is only the cover joins the gallery (first) if it has a caption
+        if hero and is_img(hero) and web_copy(hero) not in media and any(
+                ': ' in l and l.split(': ', 1)[0].strip().lower() in {hero.name.lower(), hero.relative_to(folder).as_posix().lower()}
+                for l in info['captions']):
+            media.insert(0, web_copy(hero))
+
+        # captions: "3: text" (the 3rd image in the gallery) or "poster.png: text"
+        captions = {}
+        for line in info['captions']:
+            if ': ' not in line:
+                continue
+            ref, text = (part.strip() for part in line.split(': ', 1))
+            if ref.isdigit():
+                captions[str(int(ref))] = text
+            else:
+                # "poster.png" or, when two files share a name, "mockups/poster.png"
+                want = ref.lower().lstrip('/')
+                pos = next((i for i, m in enumerate(media) if isinstance(m, str) and
+                            m.lower().endswith(f'/{want}')), None)
+                if pos is None:
+                    problems.append(f'{folder.name}: caption for "{ref}" — no such file in the gallery')
+                else:
+                    captions[str(pos + 1)] = text
 
         works.append({
             'slug': slug,
             'category': category,
             'featured': str(info.get('featured', '')).lower() in {'yes', 'true', '1'},
+            'lead': bool(lead),   # first item alone in the top row
             'title': info.get('title') or default_title,
             'year': info.get('year', ''),
             'role': info.get('role', ''),
@@ -301,6 +339,22 @@ def build():
             'media': media,
             'captions': captions,
         })
+
+    # tidy up: light copies and covers of files that were deleted or renamed
+    used = set()
+    for w in works:
+        used.update(m for m in w['media'] if isinstance(m, str))
+        used.update(x for x in (w['thumb'], w['thumbVideo']) if x)
+        used.update(w.get('coverClips') or [])
+        used.update((w.get('clips') or {}).values())
+    for folder in (WEB_DIR, THUMBS_DIR):
+        if folder.exists():
+            for f in folder.rglob('*'):
+                if f.is_file() and f.relative_to(ROOT).as_posix() not in used:
+                    f.unlink()
+            for d in sorted((d for d in folder.rglob('*') if d.is_dir()), key=lambda d: -len(d.parts)):
+                if not any(d.iterdir()):
+                    d.rmdir()
 
     header = ('// GENERATED by tools/build-works.py from the folders in works/.\n'
               '// Do not edit this file: edit works/<folder>/info.txt instead.\n')
