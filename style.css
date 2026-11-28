@@ -97,7 +97,9 @@ img, iframe { display: block; }
     background: var(--paper);
 }
 
-.brand { justify-self: start; font-weight: 500; }
+.brand { justify-self: start; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+/* the logo beside the name, centred on it */
+.brand-logo { display: block; height: 22px; width: auto; }
 .site-nav { display: flex; gap: 22px; }
 
 .site-header a { transition: color 0.2s; }

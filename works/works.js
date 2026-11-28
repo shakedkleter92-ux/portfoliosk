@@ -228,86 +228,6 @@ window.WORKS = [
     "captions": {}
   },
   {
-    "slug": "eco-ego",
-    "category": "creative",
-    "featured": false,
-    "title": "Eco Ego",
-    "year": "2026",
-    "role": "AI animation · Video art",
-    "desc": "An AI-generated video art piece exploring the relationship between humanity and the natural environment. Using split-screen storytelling to contrast nature’s evolutionary processes with human-made creations, the film offers a critical reflection on human needs, consumerism, and their environmental consequences.",
-    "process": "Created as part of the Timeline course, exploring AI-assisted animation and motion design through visual storytelling and parallel realities.",
-    "credits": {},
-    "links": {},
-    "thumb": null,
-    "thumbVideo": "works/_thumbs/eco-ego.mp4",
-    "thumbVimeo": null,
-    "coverClips": [
-      "works/_thumbs/eco-ego.mp4"
-    ],
-    "coverVimeos": [],
-    "clips": {
-      "works/_web/Creative Technology/06-vidio_create/eco_ego.mp4": "works/_thumbs/eco-ego.mp4"
-    },
-    "media": [
-      "works/_web/Creative Technology/06-vidio_create/eco_ego.mp4"
-    ],
-    "captions": {}
-  },
-  {
-    "slug": "fruit-rush",
-    "category": "creative",
-    "featured": false,
-    "title": "Fruit Rush",
-    "year": "2026",
-    "role": "Stop motion · Video editing",
-    "desc": "A stop-motion animation exploring frame-by-frame storytelling through playful transformations. The film follows a sequence in which colorful balloons inflated by Gal Livneh gradually transform into fruits.",
-    "process": "Created as part of the Timeline animation course at the University of Haifa. I was responsible for filming and editing, in collaboration with Gal Livneh.",
-    "credits": {
-      "Collaboration": "Gal Livneh"
-    },
-    "links": {},
-    "thumb": null,
-    "thumbVideo": "works/_thumbs/fruit-rush.mp4",
-    "thumbVimeo": null,
-    "coverClips": [
-      "works/_thumbs/fruit-rush.mp4"
-    ],
-    "coverVimeos": [],
-    "clips": {
-      "works/_web/Creative Technology/06-vidio_create/fruit rush.mp4": "works/_thumbs/fruit-rush.mp4"
-    },
-    "media": [
-      "works/_web/Creative Technology/06-vidio_create/fruit rush.mp4"
-    ],
-    "captions": {}
-  },
-  {
-    "slug": "perfect-circle",
-    "category": "creative",
-    "featured": false,
-    "title": "Perfect Circle",
-    "year": "2026",
-    "role": "Video art · Visual storytelling",
-    "desc": "A visual exploration of recurring circular forms across everyday environments and art history. By connecting ordinary objects with historical artworks, the film creates unexpected associations between high and low culture through a shared visual shape.",
-    "process": "Created as part of the Timeline animation course at the University of Haifa, exploring visual sequences, repetition, and connections between different visual contexts.",
-    "credits": {},
-    "links": {},
-    "thumb": null,
-    "thumbVideo": "works/_thumbs/perfect-circle.mp4",
-    "thumbVimeo": null,
-    "coverClips": [
-      "works/_thumbs/perfect-circle.mp4"
-    ],
-    "coverVimeos": [],
-    "clips": {
-      "works/_web/Creative Technology/06-vidio_create/perfect circle.mp4": "works/_thumbs/perfect-circle.mp4"
-    },
-    "media": [
-      "works/_web/Creative Technology/06-vidio_create/perfect circle.mp4"
-    ],
-    "captions": {}
-  },
-  {
     "slug": "monsters",
     "category": "creative",
     "featured": false,
@@ -578,6 +498,86 @@ window.WORKS = [
       "works/_web/Digital & Interactive Design/minip app/06.jpg",
       "works/_web/Digital & Interactive Design/minip app/07.jpg",
       "works/_web/Digital & Interactive Design/minip app/08.jpg"
+    ],
+    "captions": {}
+  },
+  {
+    "slug": "eco-ego",
+    "category": "visual",
+    "featured": false,
+    "title": "Eco Ego",
+    "year": "2026",
+    "role": "AI animation · Video art",
+    "desc": "An AI-generated video art piece exploring the relationship between humanity and the natural environment. Using split-screen storytelling to contrast nature’s evolutionary processes with human-made creations, the film offers a critical reflection on human needs, consumerism, and their environmental consequences.",
+    "process": "Created as part of the Timeline course, exploring AI-assisted animation and motion design through visual storytelling and parallel realities.",
+    "credits": {},
+    "links": {},
+    "thumb": null,
+    "thumbVideo": "works/_thumbs/eco-ego.mp4",
+    "thumbVimeo": null,
+    "coverClips": [
+      "works/_thumbs/eco-ego.mp4"
+    ],
+    "coverVimeos": [],
+    "clips": {
+      "works/_web/Visual Design/06-vidio_create/eco_ego.mp4": "works/_thumbs/eco-ego.mp4"
+    },
+    "media": [
+      "works/_web/Visual Design/06-vidio_create/eco_ego.mp4"
+    ],
+    "captions": {}
+  },
+  {
+    "slug": "fruit-rush",
+    "category": "visual",
+    "featured": false,
+    "title": "Fruit Rush",
+    "year": "2026",
+    "role": "Stop motion · Video editing",
+    "desc": "A stop-motion animation exploring frame-by-frame storytelling through playful transformations. The film follows a sequence in which colorful balloons inflated by Gal Livneh gradually transform into fruits.",
+    "process": "Created as part of the Timeline animation course at the University of Haifa. I was responsible for filming and editing, in collaboration with Gal Livneh.",
+    "credits": {
+      "Collaboration": "Gal Livneh"
+    },
+    "links": {},
+    "thumb": null,
+    "thumbVideo": "works/_thumbs/fruit-rush.mp4",
+    "thumbVimeo": null,
+    "coverClips": [
+      "works/_thumbs/fruit-rush.mp4"
+    ],
+    "coverVimeos": [],
+    "clips": {
+      "works/_web/Visual Design/06-vidio_create/fruit rush.mp4": "works/_thumbs/fruit-rush.mp4"
+    },
+    "media": [
+      "works/_web/Visual Design/06-vidio_create/fruit rush.mp4"
+    ],
+    "captions": {}
+  },
+  {
+    "slug": "perfect-circle",
+    "category": "visual",
+    "featured": false,
+    "title": "Perfect Circle",
+    "year": "2026",
+    "role": "Video art · Visual storytelling",
+    "desc": "A visual exploration of recurring circular forms across everyday environments and art history. By connecting ordinary objects with historical artworks, the film creates unexpected associations between high and low culture through a shared visual shape.",
+    "process": "Created as part of the Timeline animation course at the University of Haifa, exploring visual sequences, repetition, and connections between different visual contexts.",
+    "credits": {},
+    "links": {},
+    "thumb": null,
+    "thumbVideo": "works/_thumbs/perfect-circle.mp4",
+    "thumbVimeo": null,
+    "coverClips": [
+      "works/_thumbs/perfect-circle.mp4"
+    ],
+    "coverVimeos": [],
+    "clips": {
+      "works/_web/Visual Design/06-vidio_create/perfect circle.mp4": "works/_thumbs/perfect-circle.mp4"
+    },
+    "media": [
+      "works/_web/Visual Design/06-vidio_create/perfect circle.mp4"
     ],
     "captions": {}
   },
