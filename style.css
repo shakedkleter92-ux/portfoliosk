@@ -104,7 +104,7 @@ img, iframe { display: block; }
 
 .site-header a { transition: color 0.2s; }
 .site-header a:hover { color: var(--muted); }
-.site-nav a.is-active { text-decoration: underline; text-underline-offset: 4px; }
+.site-nav a.is-active { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--glow); }
 
 /* ---------- VIEWS: each one fits the screen ---------- */
 .view {
@@ -139,9 +139,20 @@ img, iframe { display: block; }
     color: var(--muted);
     transition: color 0.25s;
 }
+.cat-tabs .short { display: none; }
+/* the tabs stay with the header on the home page and on work pages (not on the CV) */
+body[data-view='cv'] .cat-tabs { display: none; }
+.cat-tabs { background: var(--paper); }
+.cat-tabs button.is-current { color: var(--ink); }
 .cat-tabs button:hover,
 .cat-tabs button.is-active { color: var(--ink); }
-.cat-tabs button.is-active { text-decoration: underline; text-underline-offset: 4px; }
+/* the underline is drawn on the name itself (its span), in red */
+.cat-tabs button span { padding-bottom: 3px; border-bottom: 1px solid transparent; }
+.cat-tabs button.is-active span,
+.cat-tabs button.is-current span { border-bottom-color: var(--glow); }
+/* on a work's page only that work's category is marked, not one picked earlier on the home page */
+body[data-view='project'] .cat-tabs button.is-active:not(.is-current) { color: var(--muted); }
+body[data-view='project'] .cat-tabs button.is-active:not(.is-current) span { border-bottom-color: transparent; }
 
 /* hovering a work lights up its category */
 body[data-hover='visual'] .cat-tabs button[data-category='visual'],
@@ -440,6 +451,8 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
     transition: left 0.6s var(--ease), top 0.6s var(--ease), width 0.6s var(--ease), height 0.6s var(--ease);
 }
 .g-focus-media { width: 100%; height: 100%; overflow: hidden; background: #f1f1f1; }
+/* touch: the enlarged image takes the tap (to close), instead of the square underneath */
+.g-focus.is-touch { pointer-events: auto; }
 .g-focus-media img,
 .g-focus-media video,
 .g-focus-media iframe {
@@ -570,28 +583,93 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
 
 /* ---------- PHONE / TABLET: views stack and scroll normally ---------- */
 @media (max-width: 760px) {
-    :root { --header-h: 72px; --footer-h: 44px; --gutter: 14px; --thumb: 96px; }
+    /* one rhythm for the top of the page: every line 12px apart, from the name down
+       through the category tabs */
+    /* the footer stays clear of the phone's bottom edge: the iPhone home bar / browser bar
+       (safe area), plus a little air */
+    :root { --header-h: calc(80px + env(safe-area-inset-top, 0px)); --footer-h: calc(64px + env(safe-area-inset-bottom, 0px)); --gutter: 14px; --thumb: 96px; --line-gap: 12px; --page-air: 32px; }
 
-    /* header: name + Work/CV on the first line, status under them */
+    /* header: the name on the left and the status on the right on one line,
+       Work / CV centred under them; the same space between every line */
     .site-header {
-        grid-template-columns: 1fr auto;
-        align-content: center;
-        row-gap: 8px;
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-areas: 'brand status' 'nav nav';
+        justify-content: space-between;
+        align-content: start;
+        align-items: baseline; /* name and status on the same text line */
+        row-gap: 20px; /* more air between the name/status line and Work / CV */
+        column-gap: 8px;
+        padding-top: calc(18px + env(safe-area-inset-top, 0px));
+        line-height: 1;
     }
-    .site-nav { gap: 16px; }
-    .status { grid-column: 1 / -1; justify-self: start; font-size: 11px; }
-    .contact-links { gap: 14px; }
+    .brand { grid-area: brand; }
+    .status { grid-area: status; }
+    .site-nav { grid-area: nav; justify-self: center; }
+    .brand { justify-self: start; white-space: nowrap; }
+    .status { justify-self: end; }
+    .brand-logo { display: none; }
+    .site-nav { gap: 22px; }
+    /* the status scales a little with the screen, so it always ends at the right edge */
+    .status { font-size: clamp(8px, 2.45vw, 10px); white-space: nowrap; letter-spacing: 0; gap: 6px; }
+
+    /* category tabs: centred, wrapping onto more lines if needed */
+    /* category tabs: short names, one line, centred */
+    /* white behind the tabs (and down to the content), so scrolled text passes under them */
+    .cat-tabs { justify-content: center; text-align: center; line-height: 1; gap: var(--line-gap) 18px; padding-top: 0; padding-bottom: 12px; flex-wrap: nowrap; white-space: nowrap; background: var(--paper); }
+    .cat-tabs .long { display: none; }
+    .cat-tabs .short { display: inline; }
+
+    /* footer, centred: the contact buttons, and the copyright line under them */
+    .site-footer {
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 8px;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .contact-links { gap: 22px; justify-content: center; }
+    .copyright { font-size: 11px; }
 
     .view { height: auto; min-height: 100svh; overflow: visible; }
 
     .view-home { height: 100svh; min-height: 0; overflow: hidden; }
-    .cat-tabs { gap: 4px 16px; font-size: 11px; }
+    .cat-tabs { font-size: 11px; }
 
     .view-project { grid-template-columns: 1fr; row-gap: 28px; }
     .project-info { position: static; height: auto; }
     .project-scroll { overflow: visible; }
 
-    .view-cv { grid-template-columns: 1fr; gap: 24px; }
+    /* inner pages: much less white between the header and the content */
+    .view-cv, .view-project { --air: var(--page-air); }
+    /* work pages keep the category tabs under the header, so the content starts below them */
+    .view-project { padding-top: calc(var(--header-h) + 22px + var(--air)); }
+    /* the number + caption sit right under the enlarged image (script.js) */
+    .media-note { display: none; }
+    /* as wide as the gallery (whatever the image's width), centred under the image */
+    .g-focus-note {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 6px 8px;
+        background: var(--paper); /* white behind the caption, so it reads over the images */
+        line-height: 1.45;
+        opacity: 0;
+        transition: opacity 0.3s var(--ease);
+    }
+    .g-focus.is-open .g-focus-note { opacity: 1; transition-delay: 0.3s; }
+    .cb-ghost { visibility: hidden; }
+    .cb-live { position: absolute; inset: 0; }
+    /* the gallery: only as tall as its images (script.js); an enlarged one may spill over */
+    .gallery { height: auto; overflow: visible; }
+    /* the footer's first line sits a touch lower in its box than the header's last: even it out */
+    .view-cv, .view-project { padding-bottom: calc(var(--footer-h) + var(--air) + 4px); }
+
+    /* CV: the photo strip runs sideways, full width, one photo high (script.js);
+       the summary is centred, the lists below stay left-aligned */
+    .view-cv { grid-template-columns: 1fr; gap: 24px; align-content: start; }
+    .cv-photo { --frame: 120px; width: 100%; height: var(--frame); }
+    .cv-summary { text-align: center; }
     .cv-row { grid-template-columns: 1fr; gap: 4px; }
 }
 

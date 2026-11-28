@@ -18,6 +18,12 @@ const WORKS = window.WORKS || [];
 
 
 // ---------- HELPERS ----------
+// was the last press a finger or a mouse? Touch screens have no hover, so taps
+// stand in for it (first tap shows, second tap opens / closes)
+let lastPointer = 'mouse';
+document.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType || 'mouse'; }, true);
+const isTouch = () => lastPointer === 'touch' || lastPointer === 'pen';
+
 const $ = (sel) => document.querySelector(sel);
 
 const el = (tag, attrs = {}, children = []) => {
@@ -81,7 +87,15 @@ function buildSpace() {
     space.el.appendChild(space.stage);
 
     document.querySelectorAll('#cat-tabs button').forEach((btn) => {
-        btn.addEventListener('click', () => selectCategory(space.active === btn.dataset.category ? null : btn.dataset.category));
+        btn.addEventListener('click', () => {
+            // from a work's page: back to all work, with this category picked
+            if (document.body.dataset.view !== 'home') {
+                location.hash = '';
+                setTimeout(() => selectCategory(btn.dataset.category), 0);
+                return;
+            }
+            selectCategory(space.active === btn.dataset.category ? null : btn.dataset.category);
+        });
     });
 
     space.cards = WORKS.map((work) => {
@@ -133,8 +147,14 @@ function buildSpace() {
         };
         if (media.tagName === 'IMG') media.addEventListener('load', () => setAspect(media.naturalWidth, media.naturalHeight));
     
-        node.addEventListener('mouseenter', () => hoverCard(card));
-        node.addEventListener('mouseleave', () => { if (space.hovered === card) hoverCard(null); });
+        // mouse: hover shows the text; touch: the first tap shows it, a second tap opens the work
+        node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hoverCard(card); });
+        node.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && space.hovered === card) hoverCard(null); });
+        node.addEventListener('click', (e) => {
+            if (!isTouch() || space.hovered === card) return; // second tap (or a mouse click): open the work
+            e.preventDefault();
+            hoverCard(card);
+        });
 
         space.stage.appendChild(node);
         return card;
@@ -149,7 +169,11 @@ function buildSpace() {
     document.documentElement.addEventListener('mouseleave', () => { space.mouse = null; });
 
     // click on empty space or Esc: back to everything floating
-    space.el.addEventListener('click', (e) => { if (e.target === space.el && space.active) selectCategory(null); });
+    space.el.addEventListener('click', (e) => {
+        if (e.target !== space.el) return;
+        if (isTouch() && space.hovered) { hoverCard(null); return; } // a tap on empty space closes the text
+        if (space.active) selectCategory(null);
+    });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && document.body.dataset.view === 'home' && space.active) selectCategory(null);
     });
@@ -253,10 +277,21 @@ function measure() {
     space.w = r.width;
     space.h = r.height;
     const tabs = $('#cat-tabs').getBoundingClientRect().height;
-    space.top = tabs + 28;                         // the grid starts under the tabs
-    const usable = space.h - space.top - 24;
+    // on a phone: the same air above the grid (under the tabs) as below it (over the footer)
+    const air = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--page-air')) || 0;
+    space.top = tabs + (air || 28);                // the grid starts under the tabs
+    space.bottom = air || 24;
+    const usable = space.h - space.top - space.bottom;
     // small squares: about five rows' worth of the screen height
     space.rowH = Math.round(Math.max(80, Math.min(170, (usable - GAP * 4) / 5.2)));
+    // a phone: four columns, the squares as big as fits both the width and the height
+    space.phone = null;
+    if (space.w < 600) {
+        const cols = 4, rows = Math.ceil((space.cards.length * 1.3) / cols);
+        space.phone = { cols, rows };
+        space.rowH = Math.floor(Math.min((space.w - 32 - (cols - 1) * CELL_GAP) / cols,
+                                         (usable - (rows - 1) * CELL_GAP) / rows));
+    }
     space.gridH = space.rowH;
     space.cards.forEach(sizeCard);
 }
@@ -276,7 +311,7 @@ function layoutGrid() {
     // the chosen works gather in the middle, not out to the edges
     const areaW = Math.min(space.w - 2 * 24, space.rowH * 6.5);
     let rowH = space.rowH;
-    let rows = Math.min(4, Math.max(1, Math.floor((space.h - space.top - 24 + GAP) / (rowH + GAP))));
+    let rows = Math.min(4, Math.max(1, Math.floor((space.h - space.top - space.bottom + GAP) / (rowH + GAP))));
 
     // too many works for the screen: smaller rows
     const total = () => front.reduce((sum, c) => sum + c.w + GAP, 0);
@@ -284,7 +319,7 @@ function layoutGrid() {
         space.rowH *= 0.9;
         front.forEach(sizeCard);
         rowH = space.rowH;
-        rows = Math.min(4, Math.floor((space.h - space.top - 24 + GAP) / (rowH + GAP)));
+        rows = Math.min(4, Math.floor((space.h - space.top - space.bottom + GAP) / (rowH + GAP)));
     }
 
     const unit = (rowH + GAP) / 2; // half a square: works line up in columns, sometimes offset by half
@@ -331,7 +366,7 @@ function layoutGrid() {
 
     // centre the block of rows vertically in the space under the tabs
     const used = rows * (rowH + GAP) - GAP;
-    const top = space.top + Math.max(0, (space.h - space.top - 24 - used) / 2);
+    const top = space.top + Math.max(0, (space.h - space.top - space.bottom - used) / 2);
     const offsetX = (space.w - areaW) / 2;
     front.forEach((card) => {
         const { row, x } = card.slot;
@@ -377,8 +412,8 @@ function hoverCard(card) {
     desc.style.webkitLineClamp = String(Math.max(1, Math.floor(room / lineH)));
 
     const left = space.w / 2 + card.x - card.w / 2;
-    const roomRight = space.w - 24 - (left + card.w);
-    card.node.classList.toggle('info-left', roomRight < card.info.offsetWidth + 24 && left > roomRight);
+    const roomRight = space.w - 14 - (left + card.w);
+    card.node.classList.toggle('info-left', roomRight < card.info.offsetWidth + 24 && left - 14 > roomRight);
 }
 
 const key = (r, c) => `${r},${c}`;
@@ -400,6 +435,7 @@ function initGrid() {
     // so the block stays well away from the sides of the screen
     space.rows = Math.max(ROWS, 4);
     space.cols = Math.min(fit, Math.max(4, Math.ceil((n * 1.6) / space.rows)));
+    if (space.phone) { space.cols = space.phone.cols; space.rows = space.phone.rows; }
     const all = [...Array(space.rows * space.cols).keys()];
     // favourites (featured: yes in info.txt) take the best places, with a little chance
     // in the order; the rest go anywhere that's left
@@ -456,7 +492,7 @@ function cellTargets() {
     const gridW = space.cols * (w + CELL_GAP) - CELL_GAP;
     const gridH = space.rows * (w + CELL_GAP) - CELL_GAP;
     const left = (space.w - gridW) / 2;
-    const top = space.top + Math.max(0, (space.h - space.top - 24 - gridH) / 2);
+    const top = space.top + Math.max(0, (space.h - space.top - space.bottom - gridH) / 2);
     space.cards.forEach((c) => {
         c.tx = left + c.cell.c * (w + CELL_GAP) + w / 2 - space.w / 2;
         c.ty = top + c.cell.r * (w + CELL_GAP) + w / 2 - space.h / 2;
@@ -488,10 +524,23 @@ function tick(now) {
     const h = space.hovered;
     if (h) {
         const infoW = h.info.offsetWidth + 24 + 72; // 24px before the panel, 72px after it
-        const hl = h.tx - h.w / 2;
         const toLeft = h.node.classList.contains('info-left');
-        const side = space.cards.filter((o) => o !== h && o.tz === h.tz && Math.abs(o.ty - h.ty) < 1 &&
-            (toLeft ? o.tx < h.tx : o.tx > h.tx));
+        const sameRow = (o) => o !== h && o.tz === h.tz && Math.abs(o.ty - h.ty) < 1;
+
+        // no room for the whole panel on its side of the screen (a work near the middle
+        // of a phone): the work and its row step away from that edge, just far enough
+        const margin = 14, panelW = h.info.offsetWidth;
+        const screenLeft = space.w / 2 + h.tx - h.w / 2;
+        let self = 0;
+        if (toLeft) self = Math.max(0, margin + panelW + 24 - screenLeft);
+        else self = -Math.max(0, screenLeft + h.w + 24 + panelW - (space.w - margin));
+        if (self) {
+            h.push = self;
+            space.cards.forEach((o) => { if (sameRow(o) && (toLeft ? o.tx > h.tx : o.tx < h.tx)) o.push = self; });
+        }
+
+        const hl = h.tx - h.w / 2 + self;
+        const side = space.cards.filter((o) => sameRow(o) && (toLeft ? o.tx < h.tx : o.tx > h.tx));
         let shift = 0;
         side.forEach((o) => {
             const ol = o.tx - o.w / 2, or = ol + o.w;
@@ -654,8 +703,13 @@ function buildGallery(work) {
             });
         }
 
-        node.addEventListener('mouseenter', () => showFocus(item));
-        node.addEventListener('mouseleave', () => { if (gallery.hovered === item) hideFocus(); });
+        // mouse: hover enlarges; touch: a tap enlarges, a tap on it again (or anywhere else) closes it
+        node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') showFocus(item); });
+        node.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && gallery.hovered === item) hideFocus(); });
+        node.addEventListener('click', () => {
+            if (!isTouch()) return;
+            if (gallery.hovered === item) hideFocus(); else showFocus(item);
+        });
         box.appendChild(node);
         return item;
     });
@@ -693,9 +747,12 @@ function layoutGallery() {
     if (!items.length) return;
 
     const W = box.clientWidth;
-    const H = box.clientHeight;
     const n = items.length;
-    const size = gallery.size = gallerySize(W, H);
+    // a phone: four columns across, and the gallery only as tall as its rows (set below)
+    const phone = W < 600;
+    if (phone) { box.style.height = ''; box.style.setProperty('--g-content', '0px'); }
+    const H = box.clientHeight;
+    const size = gallery.size = phone ? Math.floor((W - 3 * GAP) / 4) : gallerySize(W, H);
     const maxCols = Math.max(1, Math.floor((W + GAP) / (size + GAP)));
     const maxRows = Math.max(1, Math.floor((H + GAP) / (size + GAP)));
 
@@ -705,8 +762,8 @@ function layoutGallery() {
     const lead = current.work.lead && n > 1;
     const rest = lead ? n - 1 : n;
     const want = rest < 2 ? rest : Math.ceil(rest / (rest > G_REF * 1.5 ? 0.85 : G_EMPTY));
-    const avail = Math.max(1, maxRows - (lead ? 1 : 0)); // rows that fit on screen, below a lead
-    let cols = Math.min(maxCols, Math.max(1, Math.round(Math.sqrt(want * 1.6))));
+    const avail = phone ? 99 : Math.max(1, maxRows - (lead ? 1 : 0)); // rows that fit on screen, below a lead
+    let cols = phone ? Math.min(4, Math.max(1, want)) : Math.min(maxCols, Math.max(1, Math.round(Math.sqrt(want * 1.6))));
     let rows = Math.ceil(want / cols);
     if (rows > avail) {
         cols = maxCols;
@@ -740,9 +797,10 @@ function layoutGallery() {
 
     // the block sits in the middle of the gallery space (taller ones start at the top and scroll)
     const blockH = rows * (size + GAP) - GAP;
+    if (phone) box.style.height = `${blockH}px`;
     gallery.left = Math.max(0, (W - (cols * (size + GAP) - GAP)) / 2);
-    gallery.top = Math.max(0, (H - blockH) / 2);
-    box.style.setProperty('--g-content', `${Math.max(H, blockH)}px`);
+    gallery.top = phone ? 0 : Math.max(0, (H - blockH) / 2);
+    box.style.setProperty('--g-content', phone ? '0px' : `${Math.max(H, blockH)}px`);
     box.scrollTop = 0;
     items.forEach((it, k) => {
         const cell = order[k] ?? 0;
@@ -806,12 +864,26 @@ function placeItems() {
 // gets its own copy, so one can fly back while the next flies out.
 
 // the biggest box with the media's proportions that fits the gallery, centred
-function focusRect(ratio) {
+function focusRect(ratio, focus) {
     const box = $('#gallery');
     const W = box.clientWidth, H = box.clientHeight;
-    const maxW = W * 0.86, maxH = H * 0.86;
+    // a phone's gallery is short, so the enlarged image may spill above and below it
+    const phone = W < 600;
+    const maxW = W * (phone ? 1 : 0.86), maxH = phone ? innerHeight : H * 0.86;
     let w = maxW, h = w / ratio;
     if (h > maxH) { h = maxH; w = h * ratio; }
+    if (phone) {
+        // a phone: centred on the middle of the screen, wherever the page is scrolled
+        const r = box.getBoundingClientRect();
+        // image + caption together, centred between the header and the footer
+        const note = focus && focus.querySelector('.g-focus-note');
+        const noteH = note ? note.offsetHeight + 10 : 0;
+        const top = $('.site-header').getBoundingClientRect().bottom + 12;
+        const bottom = $('.site-footer').getBoundingClientRect().top - 12;
+        const room = Math.max(120, bottom - top - noteH);
+        if (h > room) { h = room; w = h * ratio; }
+        return { left: (W - w) / 2, top: top + (room - h) / 2 - r.top, width: w, height: h };
+    }
     // centred in the part of the gallery you can see (it may be scrolled)
     return { left: (W - w) / 2, top: box.scrollTop + (H - h) / 2, width: w, height: h };
 }
@@ -863,12 +935,24 @@ function showFocus(item) {
     $('#media-note').classList.add('is-on');
 
     const focus = el('div', { class: 'g-focus' }, [el('div', { class: 'g-focus-media' }, [media])]);
+    // a phone: the number + caption sit right under the enlarged image, so they're seen with it.
+    // An invisible copy of the whole caption gives it its height before the text types in.
+    if ($('#gallery').clientWidth < 600) {
+        const num = `${pad(i + 1)} / ${pad(work.media.length)}`;
+        const live = el('span', { class: 'media-note-text' });
+        focus.appendChild(el('div', { class: 'g-focus-note', style: `width:${$('#gallery').clientWidth}px` }, [
+            el('div', { class: 'cb-ghost', 'aria-hidden': 'true' }, [el('span', { class: 'media-note-num', text: num }), el('span', { class: 'media-note-text', text: caption || '' })]),
+            el('div', { class: 'cb-live' }, [el('span', { class: 'media-note-num', text: num }), live])
+        ]));
+        setTimeout(() => typeText(live, caption || ''), 350);
+    }
+    if (isTouch()) focus.classList.add('is-touch'); // a tap on the enlarged image itself closes it
     setRect(focus, squareRect(item));
     $('#gallery').appendChild(focus);
     item.node.classList.add('is-away');
     focus.offsetWidth; // start from the square, then fly
     focus.classList.add('is-open');
-    setRect(focus, focusRect(item.ratio));
+    setRect(focus, focusRect(item.ratio, focus));
     item.focus = focus;
 }
 
@@ -885,6 +969,13 @@ function typeText(node, text) {
         if (n >= text.length) clearInterval(typing);
     }, 18);
 }
+
+// touch: a tap anywhere that isn't a gallery square (the enlarged image included) closes it
+document.addEventListener('click', (e) => {
+    if (!isTouch() || !gallery.hovered) return;
+    if (e.target.closest('.g-item')) return;
+    hideFocus();
+});
 
 // ---------- SOUND ----------
 // Sound can't start before the visitor has clicked (or pressed a key) on the
@@ -945,12 +1036,21 @@ window.addEventListener('resize', () => {
 // ---------- ROUTER ----------
 const VIEWS = ['home', 'project', 'cv'];
 
+// on a work's page, its category is marked in the tabs
+function markCurrentTab() {
+    const cat = document.body.dataset.view === 'project' && current.work ? current.work.category : null;
+    document.querySelectorAll('#cat-tabs button').forEach((b) => b.classList.toggle('is-current', b.dataset.category === cat));
+}
+
 function showView(name) {
     VIEWS.forEach((v) => { $(`#view-${v}`).hidden = v !== name; });
+    // a work's page belongs under Work: it stays underlined there too
+    const section = name === 'project' ? 'home' : name;
     document.querySelectorAll('.site-nav a').forEach((a) =>
-        a.classList.toggle('is-active', a.dataset.view === name));
+        a.classList.toggle('is-active', a.dataset.view === section));
     document.body.dataset.view = name;
     window.scrollTo(0, 0);
+    markCurrentTab();
 }
 
 function route() {
@@ -963,6 +1063,7 @@ function route() {
         hideFocus();
         showView('project');
         renderProject(work);
+        markCurrentTab();
         document.title = `${work.title} — Shaked Kletter`;
         return;
     }
@@ -1000,10 +1101,11 @@ document.addEventListener('keydown', (e) => {
 })();
 
 // ---------- CV PORTRAIT STRIP ----------
-// Copies of the portrait drift upward, each at its own ever-changing speed.
-// A faster one catches up with the photo above, touches it and pushes it along,
-// so the white gaps keep changing: wide, narrow, touching. A photo leaving the
-// top comes back in from the bottom after a random gap. Hover speeds them all up.
+// Copies of the portrait drift along the strip (upward on a computer, right to
+// left on a phone), each at its own ever-changing speed. A faster one catches up
+// with the photo ahead, touches it and pushes it along, so the white gaps keep
+// changing: wide, narrow, touching. A photo leaving one end comes back in at the
+// other after a random gap. Hover (or a finger on it) speeds them all up.
 (() => {
     const box = document.querySelector('.cv-photo');
     const imgs = box ? [...box.querySelectorAll('.cv-strip img')] : [];
@@ -1014,8 +1116,17 @@ document.addEventListener('keydown', (e) => {
     let fast = false, boost = 1, last = 0;
     box.addEventListener('mouseenter', () => { fast = true; });
     box.addEventListener('mouseleave', () => { fast = false; });
+    // touch: fast while the finger is down, and a quick tap still gives a short burst
+    let burst = 0;
+    box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { fast = true; clearTimeout(burst); } });
+    const release = (e) => { if (e.pointerType !== 'mouse') burst = setTimeout(() => { fast = false; }, 1200); };
+    box.addEventListener('pointerup', release);
+    box.addEventListener('pointercancel', release);
 
-    const frame = () => box.clientWidth;
+    // the strip runs sideways when it is wider than tall (a phone), else upward
+    const sideways = () => box.clientWidth > box.clientHeight;
+    const frame = () => (sideways() ? box.clientHeight : box.clientWidth);   // one photo's size
+    const length = () => (sideways() ? box.clientWidth : box.clientHeight);  // the strip's length
     const gapRand = () => frame() * (Math.random() < 0.3 ? rand(0, 0.08) : rand(0.15, 0.9));
 
     // start: stacked from the top with random gaps
@@ -1031,7 +1142,7 @@ document.addEventListener('keydown', (e) => {
         const dt = Math.min(0.05, (now - (last || now)) / 1000);
         last = now;
         if (document.body.dataset.view !== 'cv') return;
-        const F = frame(), H = box.clientHeight, t = now / 1000;
+        const F = frame(), H = length(), t = now / 1000;
         // speed up and slow down smoothly rather than jumping
         boost += ((fast ? FAST : 1) - boost) * (1 - Math.exp(-dt * 4));
 
@@ -1055,7 +1166,12 @@ document.addEventListener('keydown', (e) => {
             const lowest = photos[photos.length - 1];
             top.y = Math.max(H, lowest.y + F + gapRand());
         }
-        photos.forEach((p) => { p.img.style.transform = `translateY(${p.y.toFixed(2)}px)`; });
+        // y is the distance along the strip: down the column, or along the row from the left
+        const side = sideways();
+        photos.forEach((p) => {
+            p.img.style.width = p.img.style.height = `${F}px`;
+            p.img.style.transform = side ? `translateX(${p.y.toFixed(2)}px)` : `translateY(${p.y.toFixed(2)}px)`;
+        });
     }
     requestAnimationFrame(step);
 })();
