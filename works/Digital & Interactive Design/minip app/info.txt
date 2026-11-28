@@ -1,0 +1,19 @@
+title: minip
+year: 2026
+role: UX/UI · App development
+featured: yes
+
+description:
+A custom-built app designed to expand the creative possibilities of thermal printing. After finding the original printer app too limited, I developed an alternative that allows users to create and print custom labels, shipping notes, cards, receipts, images, and freehand drawings, with support for both Hebrew and English.
+
+process:
+Designed and developed independently using code, including the interface, typography, templates, and editing tools. The app was built to turn a basic thermal printer into a flexible creative tool.
+
+credits:
+
+links:
+Try the app: https://shakedkleter92-ux.github.io/mini-p/
+
+videos:
+
+captions:

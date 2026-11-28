@@ -1,0 +1,18 @@
+title: WEAR
+year: 2026
+role: Graduation project
+featured: yes
+
+description:
+WEAR is a graduation project exploring the relationship between human movement, spatial mapping, and physical wear. Emerging from my personal experience of exhaustion after years of living through war and an ongoing state of uncertainty, the project began with a search for moments of rest and the repetitive routes I followed to find them. I started noticing how repeated human movement leaves visible traces on the environment, gradually wearing down the spaces we inhabit. Inspired by the concept of Desire Paths, I documented and mapped these traces, translating patterns of wear into a visual language expressed through laser-etched textiles, physical installations, and an interactive interface.
+
+process:
+
+credits:
+
+links:
+Try the interface: https://shakedkleter92-ux.github.io/worn-out/
+
+videos:
+
+captions:

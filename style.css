@@ -25,6 +25,37 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* the site's cursor: two squares, 16×16px, pointing from the middle where they meet.
+   Drawn on the page (script.js) in white with 'difference', so it shows black on
+   white and light on anything dark. Only with a mouse; touch screens have none.
+   cursor.svg stays as the fallback if the script hasn't run. */
+*, *::before, *::after { cursor: url('cursor.svg?v=6') 8 8, auto !important; }
+
+.cursor {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px; /* the point is the middle */
+    z-index: 10000;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    background:
+        linear-gradient(#fff, #fff) 0 0 / 50% 50% no-repeat,
+        linear-gradient(#fff, #fff) 100% 100% / 50% 50% no-repeat;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    body.has-cursor,
+    body.has-cursor *,
+    body.has-cursor *::before,
+    body.has-cursor *::after { cursor: none !important; }
+    body.has-cursor .cursor { display: block; }
+    body.has-cursor .cursor.is-out { display: none; }
+}
 [hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -44,7 +75,6 @@ button { font: inherit; color: inherit; letter-spacing: inherit; background: non
 img, iframe { display: block; }
 
 .site-header,
-.work-title,
 .project-title,
 .project-meta,
 .project-back,
@@ -84,159 +114,183 @@ img, iframe { display: block; }
 
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- HOME ---------- */
-.view-home {
-    height: auto;
-    min-height: 100svh;
-    overflow: visible;
+/* ---------- HOME: floating space ---------- */
+.view-home { padding: 0; height: 100svh; overflow: hidden; }
+
+.cat-tabs {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 40;
     display: flex;
-    flex-direction: column;
-    gap: clamp(48px, 12svh, 120px);
-    padding-top: calc(var(--header-h) + clamp(24px, 6svh, 64px));
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    padding: 6px var(--gutter);
+    pointer-events: none;
 }
 
-.intro {
-    font-size: 14px;
-    max-width: 560px;
-    letter-spacing: 0;
+.cat-tabs button {
+    pointer-events: auto;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.25s;
 }
+.cat-tabs button:hover,
+.cat-tabs button.is-active { color: var(--ink); }
+.cat-tabs button.is-active { text-decoration: underline; text-underline-offset: 4px; }
 
-.cat-word { transition: color 0.25s, text-shadow 0.25s; }
-
-/* the hovered work's category lights up in the intro line */
-body[data-hover='visual'] .cat-word[data-category='visual'],
-body[data-hover='digital'] .cat-word[data-category='digital'],
-body[data-hover='creative'] .cat-word[data-category='creative'] {
+/* hovering a work lights up its category */
+body[data-hover='visual'] .cat-tabs button[data-category='visual'],
+body[data-hover='digital'] .cat-tabs button[data-category='digital'],
+body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
     color: var(--glow);
     text-shadow: var(--glow-shadow);
 }
 
-.works-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(calc(var(--caption, 180px) + 8px + var(--thumb) + 24px), 1fr));
-    column-gap: 24px;
-    row-gap: 24px;
-    align-content: start;
-}
-
-.work {
-    opacity: 0;
-    transform: translateY(6px);
-    animation: rise 0.5s var(--ease) forwards;
-}
-
-@keyframes rise { to { opacity: 1; transform: none; } }
-
-/* one card = one rectangle: caption flush against the image.
-   The caption's first line sits on the image's top edge and its last line
-   on the image's bottom edge; every card in a row shares the same height. */
-.work { display: flex; }
-
-.work a {
-    flex: 1;
-    display: grid;
-    /* same caption width in every card (set in script.js from the widest caption),
-       so the images line up in straight columns and anchor the grid */
-    grid-template-columns: var(--caption, 180px) var(--thumb);
-    justify-content: start;
-    align-items: stretch;
-    column-gap: 8px; /* space between the text and the image */
-}
-
-.work-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-    white-space: nowrap;
-    text-align: right; /* every line ends exactly where the image begins */
-    padding-block: 3px;
-}
-
-.work-text-top,
-.work-text-bottom { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-
-/* the text never goes past the image's top or bottom edge:
-   top is trimmed to the capital letters, bottom to the lowest descender (p, g, j),
-   and a small inset keeps both ends just inside the image */
-.work-text-top > :first-child { text-box: trim-start cap text; }
-.work-text-bottom > :last-child { text-box: trim-end cap text; }
-
-.work-title { font-weight: 500; }
-.work-year { color: var(--muted); }
-.work-cat { color: var(--muted); transition: color 0.25s, text-shadow 0.25s; }
-.work-role { color: var(--muted); font-size: 11px; }
-
-.work-thumb {
-    width: var(--thumb);
-    min-height: var(--thumb);
-    height: 100%;
+/* the space: everything between header and footer. Cards are placed by script.js */
+.space {
+    position: fixed;
+    inset: var(--header-h) 0 var(--footer-h) 0;
     overflow: hidden;
-    background: #f1f1f1;
-    position: relative;
+    perspective: 1000px;
+    perspective-origin: 50% 50%;
 }
 
-/* the image fills the card's rectangle but never sets its size */
-.work-thumb img,
-.work-thumb .thumb-placeholder { position: absolute; inset: 0; }
+/* the 3D stage: a point at the centre of the space; cards are placed around it */
+.space-stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
 
-.work-thumb img,
-.thumb img {
+.card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--card-w, 280px);
+    height: var(--card-h, 200px);
+    transform-origin: 50% 50%;
+    will-change: transform;
+    transition: opacity 0.9s var(--ease), filter 0.9s var(--ease);
+}
+
+.card-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #f1f1f1;
+    overflow: hidden;
+}
+
+.card-media img,
+.card-media video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(1) contrast(1.05);
-    transition: filter 0.35s var(--ease), transform 0.5s var(--ease);
+    filter: grayscale(1) contrast(1.05); /* the grid is black & white */
 }
 
-.thumb-placeholder {
-    width: 100%;
+/* clip cover: stacked videos, the playing one fades in over the last */
+.cover-clips { position: relative; width: 100%; height: 100%; }
+.cover-clips video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s var(--ease); }
+.cover-clips video.is-on { opacity: 1; }
+
+/* Vimeo cover: the player is sized to the video's proportions (script.js) and centred,
+   so it fills the square with the edges cropped, over its still image */
+.cover-vimeo { position: relative; width: 100%; height: 100%; }
+.cover-vimeo iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 177.78%;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 500;
-    font-size: 18px;
-    color: #c4c4c4;
+    transform: translate(-50%, -50%);
+    border: 0;
+    pointer-events: none;
+    filter: grayscale(1) contrast(1.05);
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
 }
+.cover-vimeo iframe.is-playing { opacity: 1; }
 
-.work a:hover .work-thumb img { filter: none; transform: scale(1.04); }
-.work a:hover .work-cat { color: var(--glow); text-shadow: var(--glow-shadow); }
+.card { display: block; cursor: pointer; }
 
-/* ---------- PROJECT ---------- */
-.view-project {
-    display: grid;
-    grid-template-columns: minmax(240px, 300px) minmax(0, 720px);
-    grid-template-areas:
-        'back    back'
-        'info    gallery';
-    grid-template-rows: auto auto;
-    align-content: start;
-    column-gap: 40px;
-    row-gap: 28px;
-}
-
-.project-back { grid-area: back; justify-self: start; }
-
-/* the text column is exactly as tall as the gallery next to it:
-   title on the media's top edge, prev/next on the thumbnails' bottom edge */
-.project-info {
-    grid-area: info;
+/* info panel: opens beside the work on hover, as tall as the image.
+   Year + title on the top edge, description on the bottom edge. */
+.card-info {
+    position: absolute;
+    top: 0;
+    bottom: 0; /* exactly the image's height */
+    left: calc(100% + 24px);
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    height: 0;
-    min-height: 100%;
+    gap: 10px;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+    pointer-events: none;
+}
+.card.info-left .card-info { left: auto; right: calc(100% + 24px); }
+
+/* title on one side, year on the other, across the text's width. Panel to the right
+   of the work: title left, year right. Panel to the left: the other way round */
+.card-info-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-box: trim-start cap text; }
+.card.info-left .card-info-top { flex-direction: row-reverse; }
+.card-info-top span:last-child { color: var(--muted); }
+.card-info-title { font-style: italic; text-transform: uppercase; }
+/* cut with … after the lines that fit (the count is set in script.js) */
+.card-info-desc {
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.project-title { text-box: trim-start cap alphabetic; }
-.project-steps { text-box: trim-end cap alphabetic; }
+.card.is-hovered .card-info { opacity: 1; transition-delay: 0.08s; }
 
+
+/* works outside the chosen category: far back, out of focus */
+.card.is-back {
+    filter: blur(7px);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+/* ---------- PROJECT ---------- */
+/* compact: text + gallery sit together in the middle, with white space above and below */
+.view-project {
+    --block-h: calc(100svh - var(--header-h) - var(--footer-h) - 2 * var(--air));
+    --air: clamp(40px, 11svh, 140px);
+    height: 100svh;
+    overflow: hidden;
+    padding-top: calc(var(--header-h) + var(--air));
+    padding-bottom: calc(var(--footer-h) + var(--air));
+    display: grid;
+    grid-template-columns: minmax(260px, 280px) minmax(0, 860px);
+    justify-content: center;
+    column-gap: 56px;
+    align-items: start;
+}
+
+/* the text stays put while the gallery scrolls */
+.project-info {
+    height: var(--block-h);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.project-back { text-transform: uppercase; }
 .project-back:hover,
 .project-steps a:hover { color: var(--muted); }
 
-.project-title { font-size: 22px; font-weight: 500; letter-spacing: 0; line-height: 1.1; }
+.project-title { font-size: 18px; font-weight: 500; letter-spacing: 0; line-height: 1.1; }
 .project-meta { display: flex; gap: 14px; margin-top: 8px; color: var(--muted); }
 .project-cat { color: var(--glow); text-shadow: var(--glow-shadow); }
 
@@ -246,14 +300,26 @@ body[data-hover='creative'] .cat-word[data-category='creative'] {
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    font-size: 13px;
+    gap: 12px;
+    font-size: 12px;
     line-height: 1.5;
     letter-spacing: 0;
     padding-right: 6px;
 }
 
 .project-process { color: #555; }
+
+/* the hovered image's number + caption */
+.media-note {
+    display: grid;
+    gap: 4px;
+    min-height: 3.5em;
+    opacity: 0;
+    transition: opacity 0.3s var(--ease);
+}
+.media-note.is-on { opacity: 1; transition-delay: 0.15s; }
+.media-note-num { color: var(--muted); font-size: 11px; letter-spacing: var(--ls); }
+.media-note-sound { color: var(--glow); text-shadow: var(--glow-shadow); font-size: 11px; text-transform: uppercase; letter-spacing: var(--ls); }
 
 .project-credits {
     display: grid;
@@ -263,119 +329,147 @@ body[data-hover='creative'] .cat-word[data-category='creative'] {
     font-size: 11px;
     letter-spacing: var(--ls);
 }
-
 .project-credits dt { color: var(--muted); }
 
 .project-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: var(--fs); text-transform: uppercase; letter-spacing: var(--ls); }
 .project-links a { border-bottom: 1px solid currentColor; }
 .project-links a:hover { color: var(--glow); }
 
-.project-steps { display: flex; justify-content: space-between; gap: 12px; }
+.project-steps { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
 
-/* gallery: one large media + small thumbnails */
-.project-gallery {
-    grid-area: gallery;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 16px;
-    min-width: 0;
-    min-height: 0;
-}
-
-/* desktop: media keeps a calm, fixed size instead of filling the screen */
-.stage {
-    width: 100%;
-    max-width: 720px;
-    height: min(52svh, 480px);
-    flex: none;
+/* gallery: black & white squares, placed by script.js. Exactly as tall as the
+   text column: it starts level with its top and ends level with prev/next */
+.gallery {
     position: relative;
-    display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
+    height: var(--block-h);
+    overflow-x: hidden;
+    overflow-y: auto;           /* works with many images scroll, without a visible bar */
+    scrollbar-width: none;
 }
+.gallery::-webkit-scrollbar { display: none; }
+/* makes the scroll height: as tall as the block of images */
+.gallery::after { content: ''; display: block; height: var(--g-content, 0); }
 
-.stage > * { animation: fade 0.35s var(--ease); }
-
-.stage img,
-.stage .stage-file-video {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-}
-
-.thumb video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.thumb:hover video, .thumb.is-active video { filter: none; }
-
-.stage-video { position: relative; background: #f3f3f3; }
-.stage-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
-.stage-empty { color: var(--muted); text-transform: uppercase; }
-
-.thumbs {
-    list-style: none;
-    max-width: 720px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    justify-content: flex-start;
-}
-
-.thumb {
-    width: 44px;
-    height: 44px;
-    background: #f1f1f1;
-    overflow: hidden;
-    position: relative;
-    cursor: pointer;
-    outline: 1px solid transparent;
-    outline-offset: 2px;
-    transition: outline-color 0.2s;
-}
-
-.thumb:hover img,
-.thumb.is-active img { filter: none; }
-.thumb.is-active { outline-color: var(--ink); }
-
-/* video thumbnails carry a small play mark */
-.thumb.is-video::after {
-    content: '▶';
+.g-item {
     position: absolute;
-    right: 4px;
-    bottom: 3px;
-    font-size: 8px;
-    color: #fff;
-    text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+    left: 0;
+    top: 0;
+    width: var(--g-size, 150px);
+    height: var(--g-size, 150px);
+    transition: transform 0.6s var(--ease);
+    animation: fade 0.5s var(--ease) both;
 }
 
-.thumb-label {
+.gallery.no-slide .g-item { transition: none; }
+
+.g-media {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #f1f1f1;
+    transition: transform 0.5s var(--ease);
+}
+
+.g-media .cover-vimeo img { position: absolute; inset: 0; }
+.g-media img,
+.g-media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+}
+.g-media .thumb-label {
     display: flex;
     width: 100%;
     height: 100%;
     align-items: center;
     justify-content: center;
     color: var(--muted);
-    font-size: 10px;
+    text-transform: uppercase;
 }
 
+/* video squares carry a small play mark */
+.g-item.is-hovered.is-video::after { opacity: 0; }
+.g-item.is-video::after {
+    content: '▶';
+    position: absolute;
+    right: 6px;
+    bottom: 5px;
+    font-size: 8px;
+    color: #fff;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+}
+
+/* the hovered square has flown to the middle: its place stays as a hover target */
+.g-item { cursor: default; }
+.g-item.is-away { opacity: 0; }
+.g-item.is-away.is-video::after { opacity: 0; }
+
+/* the flying copy: starts as the square, grows to the media's proportions
+   in the middle of the gallery, and turns to colour */
+.g-focus {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    transition: left 0.6s var(--ease), top 0.6s var(--ease), width 0.6s var(--ease), height 0.6s var(--ease);
+}
+.g-focus-media { width: 100%; height: 100%; overflow: hidden; background: #f1f1f1; }
+.g-focus-media img,
+.g-focus-media video,
+.g-focus-media iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    filter: grayscale(1);
+    transition: filter 0.6s var(--ease);
+}
+.g-focus.is-open .g-focus-media img,
+.g-focus.is-open .g-focus-media video,
+.g-focus.is-open .g-focus-media iframe { filter: none; }
+
+
 /* ---------- CV ---------- */
+/* like a work's page: the block (photo strip + text) sits in the middle of the
+   screen, with white space above and below */
 .view-cv {
+    --air: clamp(40px, 11svh, 140px);
+    height: 100svh;
+    overflow: hidden;
+    padding-top: calc(var(--header-h) + var(--air));
+    padding-bottom: calc(var(--footer-h) + var(--air));
     display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 40px;
-    align-content: start;
+    grid-template-columns: 140px minmax(0, 820px);
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    column-gap: 72px;
 }
 
 .cv-photo {
-    width: 140px;
-    aspect-ratio: 1;
-    background: #f1f1f1;
+    --frame: 140px; /* the photo's size */
+    position: relative;
+    width: var(--frame);
+    height: calc(var(--frame) * 2.5 + 64px); /* a window onto about two and a half photos */
+    background: var(--paper);
     overflow: hidden;
 }
 
-.cv-photo { position: relative; }
-.cv-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+/* the photos are placed one by one by script.js: each drifts up at its own changing
+   speed, catches up with the one above and pushes it; hover stops them */
+.cv-strip { position: absolute; inset: 0; }
+.cv-strip img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--frame);
+    height: var(--frame);
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.08);
+    will-change: transform;
+}
 
 /* film grain over the portrait (SVG noise, no extra image file) */
 .cv-photo:not(.is-empty)::before {
@@ -441,11 +535,13 @@ body[data-hover='creative'] .cat-word[data-category='creative'] {
 .status { justify-self: end; display: flex; align-items: center; gap: 8px; color: var(--muted); }
 .status::before {
     content: '';
-    width: 7px; height: 7px;
-    border-radius: 50%;
+    width: 7px; height: 7px; /* a small square, same size the dot was */
     background: var(--glow);
     box-shadow: var(--glow-shadow);
+    animation: blink 1.6s steps(1, end) infinite; /* always blinking: on, off, on… */
 }
+
+@keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- PHONE / TABLET: views stack and scroll normally ---------- */
 @media (max-width: 760px) {
@@ -463,18 +559,11 @@ body[data-hover='creative'] .cat-word[data-category='creative'] {
 
     .view { height: auto; min-height: 100svh; overflow: visible; }
 
-    .works-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); row-gap: 20px; }
+    .view-home { height: 100svh; min-height: 0; overflow: hidden; }
+    .cat-tabs { gap: 4px 16px; font-size: 11px; }
 
-    .view-project {
-        grid-template-columns: 1fr;
-        grid-template-areas: 'back' 'gallery' 'info';
-        row-gap: 20px;
-    }
-    .project-info { height: auto; min-height: 0; }
-    .stage { justify-content: center; }
-    .stage { max-width: none; height: 62svh; }
-    .thumb { width: 52px; height: 52px; }
-    .view-home { gap: 40px; padding-top: calc(var(--header-h) + 24px); }
+    .view-project { grid-template-columns: 1fr; row-gap: 28px; }
+    .project-info { position: static; height: auto; }
     .project-scroll { overflow: visible; }
 
     .view-cv { grid-template-columns: 1fr; gap: 24px; }
@@ -485,10 +574,6 @@ body[data-hover='creative'] .cat-word[data-category='creative'] {
 @media (max-height: 600px) and (min-width: 761px) {
     .view { height: auto; min-height: 100svh; overflow: visible; }
     .project-scroll { overflow: visible; }
-    .stage { height: 420px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .work { opacity: 1; transform: none; }
-}
+.stage-empty { color: var(--muted); text-transform: uppercase; }

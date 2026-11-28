@@ -1,3 +1,24 @@
 .DS_Store
 .playwright-mcp/
 __pycache__/
+
+# original .mov files: the site uses the .mp4 copies, and GitHub refuses big files
+*.mov
+*.MOV
+
+# the original images and videos stay on this computer only; the site uses the light
+# copies in works/_web (and the covers in works/_thumbs), made by tools/build-works.py
+/works/**/*.mp4
+/works/**/*.MP4
+/works/**/*.webm
+/works/**/*.png
+/works/**/*.PNG
+/works/**/*.jpg
+/works/**/*.JPG
+/works/**/*.jpeg
+/works/**/*.JPEG
+/works/**/*.gif
+/works/**/*.webp
+/works/**/*.avif
+!/works/_web/**
+!/works/_thumbs/**

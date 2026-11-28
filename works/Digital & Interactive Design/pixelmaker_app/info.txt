@@ -1,0 +1,16 @@
+title: Pixel Maker
+year:
+role:
+
+description:
+
+process:
+
+credits:
+
+links:
+Try the app: https://shakedkleter92-ux.github.io/pixel-maker/
+
+videos:
+
+captions:

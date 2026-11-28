@@ -18,9 +18,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import importlib.util
 
 ROOT = Path(__file__).resolve().parent.parent
-spec = importlib.util.spec_from_file_location('build_works', Path(__file__).with_name('build-works.py'))
-build_works = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(build_works)
+
+
+def load_builder():
+    """Load build-works.py fresh, so edits to it apply without restarting the server."""
+    spec = importlib.util.spec_from_file_location('build_works', Path(__file__).with_name('build-works.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 
@@ -28,7 +33,7 @@ PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split('?')[0] == '/works/works.js':
-            _, problems = build_works.build()
+            _, problems = load_builder().build()
             for p in problems:
                 print('  ! ' + p)
         super().do_GET()

@@ -1,0 +1,9 @@
+# split: yes -> every video in this folder is a separate work on the main grid.
+# Each work's title comes from its file name: rename a file to change its title.
+# Each video can have its own text: a .txt with the same name (eco_ego.mp4 -> eco_ego.txt),
+# written like this file (title, year, role, description, process, credits, links).
+split: yes
+year:
+
+# shown on every one of these works
+description:

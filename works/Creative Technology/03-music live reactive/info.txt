@@ -1,0 +1,19 @@
+title: Music Live Reactive
+year: 2026
+role: Creative coding · Interactive design
+featured: yes
+
+description:
+A custom-built interactive system that transforms live music into dynamic 3D visuals. Developed for a wedding, the system allows users to customize 3D models, materials, colors, and visual effects, while controlling how they respond to music in real time.
+
+process:
+Designed and developed independently from scratch, including the control interface, audio-reactive system, and 3D visual experiences. The interface allows users to configure visual behaviors in advance or adjust them live during an event.
+
+credits:
+Independent project: Shaked Kletter
+
+links:
+
+videos:
+
+captions:

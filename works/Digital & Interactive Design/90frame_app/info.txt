@@ -1,0 +1,19 @@
+title: 90frame
+year: 2026
+role: UX/UI · App development
+featured: yes
+
+description:
+A photography app inspired by the aesthetics of 1990s cameras. It brings together a collection of vintage camera styles for both photo and video, alongside Polaroid and photo booth modes. Users can capture new content or upload existing images, with custom filters, frames, and camera-inspired icons.
+
+process:
+Designed and developed independently from scratch using code, including the interface, visual assets, and camera-inspired icon system. The app was built around a personal need for a flexible, all-in-one vintage photography experience.
+
+credits:
+
+links:
+Try the app: https://shakedkleter92-ux.github.io/frame90/frame.html
+
+videos:
+
+captions:

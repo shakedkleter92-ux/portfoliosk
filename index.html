@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=7.0">
+    <link rel="stylesheet" href="style.css?v=12.1">
 </head>
 
 <body>
@@ -24,22 +24,24 @@
         <p class="status">Open to junior design roles — Los Angeles</p>
     </header>
 
-    <!-- HOME: intro line + all works, fits one screen -->
+    <!-- HOME: the works float as flat panels in a 3D space.
+         Picking a category brings its works forward into a loose grid; the rest drift, blurred, behind. -->
     <main class="view view-home" id="view-home">
-        <p class="intro">
-            Visual designer working between
-            <span class="cat-word" data-category="visual">visual design</span>,
-            <span class="cat-word" data-category="digital">digital &amp; interactive design</span>
-            and <span class="cat-word" data-category="creative">creative technology</span>.
-        </p>
-        <ul class="works-grid" id="works-grid"></ul>
+        <nav class="cat-tabs" id="cat-tabs" aria-label="Categories">
+            <button type="button" data-category="visual">Visual Design</button>
+            <button type="button" data-category="digital">Digital &amp; Interactive Design</button>
+            <button type="button" data-category="creative">Creative Technology</button>
+        </nav>
+        <div class="space" id="space"></div>
     </main>
 
-    <!-- PROJECT: text on the left, one large media on the right, thumbnails below -->
+    <!-- PROJECT: the work's text on the left; beside it its images as small
+         black & white squares in a loose grid. Hover: the image flies to the middle,
+         grows, turns to colour and plays with sound. -->
     <section class="view view-project" id="view-project" hidden>
-        <a href="#" class="project-back">← All work</a>
-
         <aside class="project-info">
+            <a href="#" class="project-back">&larr; All work</a>
+
             <div class="project-head">
                 <h1 class="project-title" id="project-title"></h1>
                 <div class="project-meta">
@@ -51,6 +53,12 @@
             <div class="project-scroll">
                 <p class="project-desc" id="project-desc"></p>
                 <p class="project-process" id="project-process"></p>
+                <!-- the hovered image's number + caption (captions: in info.txt) -->
+                <div class="media-note" id="media-note">
+                    <span class="media-note-num" id="media-note-num"></span>
+                    <p class="media-note-text" id="media-note-text"></p>
+                    <span class="media-note-sound" id="media-note-sound" hidden>Click for sound</span>
+                </div>
                 <dl class="project-credits" id="project-credits"></dl>
                 <div class="project-links" id="project-links"></div>
             </div>
@@ -61,16 +69,21 @@
             </div>
         </aside>
 
-        <div class="project-gallery">
-            <div class="stage" id="stage"></div>
-            <ul class="thumbs" id="thumbs"></ul>
-        </div>
+        <div class="gallery" id="gallery"></div>
     </section>
 
     <!-- CV -->
     <section class="view view-cv" id="view-cv" hidden>
+        <!-- the portrait as a strip: copies of the photo drift upward at changing speeds,
+             push each other, and leave random white gaps; hover speeds them up (script.js) -->
         <figure class="cv-photo">
-            <img src="about/portrait.jpg" alt="Shaked Kletter" onerror="this.parentNode.classList.add('is-empty'); this.remove();">
+            <div class="cv-strip">
+                <img src="about/portrait.jpg" alt="Shaked Kletter" onerror="this.closest('.cv-photo').classList.add('is-empty'); this.parentNode.remove();">
+                <img src="about/portrait.jpg" alt="" aria-hidden="true">
+                <img src="about/portrait.jpg" alt="" aria-hidden="true">
+                <img src="about/portrait.jpg" alt="" aria-hidden="true">
+                <img src="about/portrait.jpg" alt="" aria-hidden="true">
+            </div>
         </figure>
 
         <div class="cv-body">
@@ -135,7 +148,7 @@
     </footer>
 
     <script src="works/works.js"></script>
-    <script src="script.js?v=7.0"></script>
+    <script src="script.js?v=12.1"></script>
 </body>
 
 </html>

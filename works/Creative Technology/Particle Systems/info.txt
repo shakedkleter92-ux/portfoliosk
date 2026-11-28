@@ -1,0 +1,16 @@
+title: Particle Systems
+year: 2026
+role: Creative coding · Interactive experiments
+
+description:
+An ongoing series of code-based experiments exploring particle systems and interactive behaviors through simulated physics. Investigating how particles interact, move, and respond to different materials and physical properties in a digital environment.
+
+process:
+
+credits:
+
+links:
+
+videos:
+
+captions:
