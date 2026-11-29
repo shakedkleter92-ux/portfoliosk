@@ -157,6 +157,7 @@ img, iframe { display: block; }
     transition: color 0.25s;
 }
 .cat-tabs .short { display: none; }
+.status .short { display: none; }
 /* the tabs stay with the header on the home page and on work pages (not on the CV) */
 body[data-view='cv'] .cat-tabs { display: none; }
 .cat-tabs { background: var(--paper); }
@@ -606,7 +607,7 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
        through the category tabs */
     /* the footer stays clear of the phone's bottom edge: the iPhone home bar / browser bar
        (safe area), plus a little air */
-    :root { --header-h: calc(80px + env(safe-area-inset-top, 0px)); --footer-h: calc(64px + env(safe-area-inset-bottom, 0px)); --gutter: 14px; --thumb: 96px; --line-gap: 12px; --page-air: 32px; }
+    :root { --header-h: calc(85px + env(safe-area-inset-top, 0px)); --footer-h: calc(64px + env(safe-area-inset-bottom, 0px)); --gutter: 14px; --thumb: 96px; --line-gap: 12px; --page-air: 32px; }
 
     /* header: the name on the left and the status on the right on one line,
        Work / CV centred under them; the same space between every line */
@@ -625,12 +626,15 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
     .brand { grid-area: brand; }
     .status { grid-area: status; }
     .site-nav { grid-area: nav; justify-self: center; }
-    .brand { justify-self: start; white-space: nowrap; }
+    .brand { justify-self: start; white-space: nowrap; font-size: 14px; }
+    .site-nav { font-size: 14px; }
     .status { justify-self: end; }
     .brand-logo { display: none; }
     .site-nav { gap: 22px; }
-    /* the status scales a little with the screen, so it always ends at the right edge */
-    .status { font-size: clamp(8px, 2.45vw, 10px); white-space: nowrap; letter-spacing: 0; gap: 6px; }
+    /* the status: the short version on a phone, at a readable size, ending at the right edge */
+    .status { font-size: 12px; white-space: nowrap; gap: 6px; }
+    .status .long { display: none; }
+    .status .short { display: inline; }
 
     /* category tabs: centred, wrapping onto more lines if needed */
     /* category tabs: short names, one line, centred */
@@ -652,7 +656,7 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
     .view { height: auto; min-height: 100svh; overflow: visible; }
 
     .view-home { height: 100svh; min-height: 0; overflow: hidden; }
-    .cat-tabs { font-size: 11px; }
+    .cat-tabs { font-size: 12.5px; }
 
     .view-project { grid-template-columns: 1fr; row-gap: 28px; }
     .project-info { position: static; height: auto; }
