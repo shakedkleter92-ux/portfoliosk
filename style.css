@@ -568,6 +568,11 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
 .cv-list dd { display: grid; gap: 3px; }
 .cv-item { display: flex; justify-content: space-between; gap: 16px; }
 .cv-item em { font-style: normal; color: var(--muted); white-space: nowrap; }
+/* selected projects open their work: the name turns red on hover */
+.cv-link > span { transition: color 0.2s, text-shadow 0.2s; }
+.cv-link:hover > span { color: var(--glow); text-shadow: var(--glow-shadow); }
+/* the work's name carries a red underline, so it's clearly a link */
+.cv-name { border-bottom: 1px solid var(--glow); padding-bottom: 1px; }
 
 /* ---------- CONTACT BAR (fixed, bottom of every page) ---------- */
 .site-footer {
