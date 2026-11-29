@@ -269,13 +269,13 @@ body[data-hover='creative'] .cat-tabs button[data-category='creative'] {
 }
 .card.info-left .card-info { left: auto; right: calc(100% + 24px); }
 
-/* title on one side, year on the other, across the text's width. Panel to the right
-   of the work: title left, year right. Panel to the left: the other way round */
+/* title on the left, year on the right, across the text's width; the description below,
+   left-aligned. The same whichever side of the work the panel opens on */
 .card-info-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; text-box: trim-start cap text; }
-.card.info-left .card-info-top { flex-direction: row-reverse; }
 .card-info-top span:last-child { color: var(--muted); }
 .card-info-title { font-style: italic; text-transform: uppercase; }
 /* cut with … after the lines that fit (the count is set in script.js) */
+.card-info { text-align: left; }
 .card-info-desc {
     line-height: 1.45;
     display: -webkit-box;
