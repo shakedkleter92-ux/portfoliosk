@@ -36,6 +36,10 @@ const el = (tag, attrs = {}, children = []) => {
     return node;
 };
 
+// a small red vector arrow (style.css draws it), the same on every device:
+// text arrows like ↗ turn into emoji on iPhones
+const arrow = (dir) => el('span', { class: `arr arr-${dir}`, 'aria-hidden': 'true' });
+
 // encode a file path for use in src (spaces etc.)
 const src = (path) => path.split('/').map(encodeURIComponent).join('/');
 
@@ -396,7 +400,7 @@ function selectCategory(cat) {
 // work's category lights up in the tabs
 function hoverCard(card) {
     space.hovered = card;
-    space.cards.forEach((c) => c.node.classList.remove('is-hovered', 'info-left'));
+    space.cards.forEach((c) => c.node.classList.remove('is-hovered', 'info-left', 'info-up'));
     if (!card) { delete document.body.dataset.hover; return; }
     card.node.classList.add('is-hovered');
     document.body.dataset.hover = card.work.category;
@@ -408,7 +412,14 @@ function hoverCard(card) {
     const desc = info.querySelector('.card-info-desc');
     desc.style.webkitLineClamp = 'none';
     const lineH = parseFloat(getComputedStyle(desc).lineHeight) || 17;
-    const room = card.h - info.querySelector('.card-info-top').offsetHeight - 10;
+    // a phone's squares are small: the panel may run below the square, onto a white backing
+    const tall = space.phone ? card.h * 1.9 : card.h;
+    info.style.height = space.phone ? `${Math.round(tall)}px` : '';
+    // near the bottom of the screen it grows upward instead, clear of the footer
+    const nodeR = card.node.getBoundingClientRect();
+    card.node.classList.toggle('info-up', !!space.phone &&
+        nodeR.top + tall > $('.site-footer').getBoundingClientRect().top - 8);
+    const room = tall - info.querySelector('.card-info-top').offsetHeight - 10 - (space.phone ? 12 : 0);
     desc.style.webkitLineClamp = String(Math.max(1, Math.floor(room / lineH)));
 
     const left = space.w / 2 + card.x - card.w / 2;
@@ -633,7 +644,7 @@ function renderProject(work) {
     const links = $('#project-links');
     links.innerHTML = '';
     for (const [label, href] of Object.entries(work.links || {})) {
-        links.appendChild(el('a', { href, target: '_blank', rel: 'noopener', text: `${label} ↗` }));
+        links.appendChild(el('a', { href, target: '_blank', rel: 'noopener' }, [document.createTextNode(label), arrow('out')]));
     }
 
     // prev / next stay inside the work's own category, and wrap round at its ends
@@ -642,10 +653,10 @@ function renderProject(work) {
     const prev = same[(idx - 1 + same.length) % same.length];
     const next = same[(idx + 1) % same.length];
     $('#project-prev').href = `#work/${prev.slug}`;
-    $('#project-prev').textContent = '← Prev project';
+    $('#project-prev').replaceChildren(arrow('left'), document.createTextNode('Prev project'));
     $('#project-prev').title = prev.title;
     $('#project-next').href = `#work/${next.slug}`;
-    $('#project-next').textContent = 'Next project →';
+    $('#project-next').replaceChildren(document.createTextNode('Next project'), arrow('right'));
     $('#project-next').title = next.title;
 
     buildGallery(work);
