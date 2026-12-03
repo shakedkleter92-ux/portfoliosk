@@ -49,7 +49,7 @@ CATEGORY_NAMES = {
     'creative': 'creative', 'creative technology': 'creative', 'creative tech': 'creative',
 }
 
-SINGLE_KEYS = {'title', 'year', 'category', 'role', 'featured', 'split', 'lead', 'cover', 'boxed', 'mute'}
+SINGLE_KEYS = {'title', 'year', 'category', 'role', 'featured', 'split', 'lead', 'cover', 'boxed', 'mute', 'clipstart'}
 BLOCK_KEYS = {'description', 'process', 'credits', 'links', 'videos', 'captions', 'groups'}
 
 
@@ -130,15 +130,15 @@ def make_thumb(src, slug):
         return src.relative_to(ROOT).as_posix()
 
 
-def make_video_thumb(src, slug):
+def make_video_thumb(src, slug, start=0):
     """Short, small copy of a video cover for the home page (macOS 'avconvert'):
     the first 8 seconds at 640x480. Falls back to the original."""
     THUMBS_DIR.mkdir(exist_ok=True)
-    out = THUMBS_DIR / f'{slug}-{tag(src)}.mp4'   # named after its own video, never its position
+    out = THUMBS_DIR / (f'{slug}-{tag(src)}' + (f'-{start}' if start else '') + '.mp4')   # named after its own video, never its position
     try:
         if not fresh(out, src):
             subprocess.run(['avconvert', '-s', str(src), '-p', 'Preset640x480', '-o', str(out),
-                            '--duration', '8', '--replace'], check=True, capture_output=True, timeout=300)
+                            '--start', str(start), '--duration', '8', '--replace'], check=True, capture_output=True, timeout=300)
             stamp(out, src)
         return out.relative_to(ROOT).as_posix()
     except Exception:
@@ -280,7 +280,9 @@ def build():
         vimeos = [m['vimeo'] for m in media if isinstance(m, dict)]
         # a short, small clip of every video: the gallery squares loop these,
         # the cover plays the first COVER_CLIPS of them in turn
-        all_clips = [make_video_thumb(f, slug) for f in video_files]
+        # "clipstart: 18" -> the clips start at that second (for videos with a slow opening)
+        clip_start = int(info['clipstart']) if str(info.get('clipstart', '')).strip().isdigit() else 0
+        all_clips = [make_video_thumb(f, slug, clip_start) for f in video_files]
         gallery_clips = {web_copy(f): c for f, c in zip(video_files, all_clips) if f != hero}
         clips = all_clips[:COVER_CLIPS]
 
@@ -291,7 +293,7 @@ def build():
         if chosen_vimeo:
             clips, vimeos = [], [chosen_vimeo]
         elif chosen_file:
-            clips = [make_video_thumb(chosen_file, slug)]
+            clips = [make_video_thumb(chosen_file, slug, clip_start)]
         elif chosen:
             problems.append(f'{folder.name}: cover "{chosen}" not found')
 

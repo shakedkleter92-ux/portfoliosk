@@ -251,28 +251,37 @@ window.WORKS = [
     "links": {
       "Try it yourself": "https://shakedkleter92-ux.github.io/InteractiveAlbum_InfectedMushroom/"
     },
-    "thumb": "works/_thumbs/interactive-album-30ca1025.jpg",
-    "thumbVideo": null,
-    "thumbVimeo": "1163953273",
-    "coverClips": [],
-    "coverVimeos": [
-      "1163953273",
-      "1163953230"
+    "thumb": null,
+    "thumbVideo": "works/_thumbs/interactive-album-27b53594.mp4",
+    "thumbVimeo": null,
+    "coverClips": [
+      "works/_thumbs/interactive-album-27b53594.mp4",
+      "works/_thumbs/interactive-album-0a17d245.mp4",
+      "works/_thumbs/interactive-album-1bb56982.mp4"
     ],
-    "clips": {},
+    "coverVimeos": [],
+    "clips": {
+      "works/_web/Creative Technology/04-Interactive album/1.mp4": "works/_thumbs/interactive-album-27b53594.mp4",
+      "works/_web/Creative Technology/04-Interactive album/2.mp4": "works/_thumbs/interactive-album-0a17d245.mp4",
+      "works/_web/Creative Technology/04-Interactive album/3.mp4": "works/_thumbs/interactive-album-1bb56982.mp4"
+    },
     "media": [
-      {
-        "vimeo": "1163953273"
-      },
+      "works/_web/Creative Technology/04-Interactive album/hero.png",
       {
         "vimeo": "1163953230"
       },
-      "works/_web/Creative Technology/04-Interactive album/1.png"
+      "works/_web/Creative Technology/04-Interactive album/1.mp4",
+      "works/_web/Creative Technology/04-Interactive album/1.png",
+      "works/_web/Creative Technology/04-Interactive album/2.mp4",
+      "works/_web/Creative Technology/04-Interactive album/3.mp4"
     ],
     "captions": {
-      "1": "The interface tracking both hands in real time.",
       "2": "Using the interface in real time with touch-free hand gestures. MediaPipe technology detects the skeleton of the hand, and its movements make the selections in the digital interface.",
-      "3": "The code behind the interface, with the album's track list."
+      "4": "The code behind the interface, with the album's track list.",
+      "3": "The improved interface in action: choosing tracks and moving the particles with both hands, tracked in real time.",
+      "5": "The improved interface in action: the visuals take on changing forms while both hands control the music.",
+      "6": "The improved interface in action: moving between tracks, each with its own visuals, using hand gestures alone.",
+      "1": "The interface, with the album's tracks arranged in a circle around the center."
     }
   },
   {
@@ -509,21 +518,18 @@ window.WORKS = [
     "links": {
       "Try it yourself": "https://shakedkleter92-ux.github.io/LooneyGov/"
     },
-    "thumb": "works/_thumbs/looney-gov-e41ab71c.jpg",
-    "thumbVideo": null,
-    "thumbVimeo": "1163952661",
-    "coverClips": [],
-    "coverVimeos": [
-      "1163952661"
+    "thumb": null,
+    "thumbVideo": "works/_thumbs/looney-gov-c85cb24c-18.mp4",
+    "thumbVimeo": null,
+    "coverClips": [
+      "works/_thumbs/looney-gov-c85cb24c-18.mp4"
     ],
+    "coverVimeos": [],
     "clips": {
-      "works/_web/Digital & Interactive Design/06-looney-gov/loonygov.mp4": "works/_thumbs/looney-gov-c85cb24c.mp4"
+      "works/_web/Digital & Interactive Design/06-looney-gov/loonygov.mp4": "works/_thumbs/looney-gov-c85cb24c-18.mp4"
     },
     "media": [
       "works/_web/Digital & Interactive Design/06-looney-gov/hero.png",
-      {
-        "vimeo": "1163952661"
-      },
       "works/_web/Digital & Interactive Design/06-looney-gov/01.png",
       "works/_web/Digital & Interactive Design/06-looney-gov/02.png",
       "works/_web/Digital & Interactive Design/06-looney-gov/03.png",
@@ -531,11 +537,10 @@ window.WORKS = [
     ],
     "captions": {
       "1": "The opening screen.",
-      "2": "A simulation of the interface itself.",
-      "3": "The process: I first illustrated the politicians, then used a node-based workflow with prompts to merge them with elements of Looney Tunes characters.",
-      "4": "A screenshot from the interface.",
-      "5": "The code behind the interface.",
-      "6": "A walkthrough of the interface: choosing a politician reveals their Looney Tunes version in the center."
+      "2": "The process: I first illustrated the politicians, then used a node-based workflow with prompts to merge them with elements of Looney Tunes characters.",
+      "3": "A screenshot from the interface.",
+      "4": "The code behind the interface.",
+      "5": "A walkthrough of the interface: choosing a politician reveals their Looney Tunes version in the center."
     }
   },
   {

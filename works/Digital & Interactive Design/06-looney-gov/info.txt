@@ -2,7 +2,8 @@ title: Looney Gov
 year: 2026
 category: Digital & Interactive
 role: Interactive design · UX/UI
-cover: https://vimeo.com/1163952661
+# the short loop (cover and small square) starts at this second of the video
+clipstart: 18
 
 description:
 A humorous and critical interactive remix that blends Looney Tunes characters with the Israeli government, using playfulness to comment on politics, power, and media culture.
@@ -15,11 +16,9 @@ links:
 Try it yourself: https://shakedkleter92-ux.github.io/LooneyGov/
 
 videos:
-1 https://vimeo.com/1163952661
 
 captions:
 hero.png: The opening screen.
-https://vimeo.com/1163952661: A simulation of the interface itself.
 01.png: The process: I first illustrated the politicians, then used a node-based workflow with prompts to merge them with elements of Looney Tunes characters.
 02.png: A screenshot from the interface.
 03.png: The code behind the interface.
