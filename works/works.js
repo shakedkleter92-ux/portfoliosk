@@ -5,6 +5,13 @@ window.WORKS = [
     "slug": "wear",
     "category": "creative",
     "featured": true,
+    "mute": [
+      "works/_web/Creative Technology/01-wear/11.mp4",
+      "works/_web/Creative Technology/01-wear/12.mp4",
+      "works/_web/Creative Technology/01-wear/13.mp4"
+    ],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "WEAR",
     "year": "2026",
@@ -16,30 +23,29 @@ window.WORKS = [
       "Try the interface": "https://shakedkleter92-ux.github.io/worn-out/"
     },
     "thumb": null,
-    "thumbVideo": "works/_thumbs/wear.mp4",
+    "thumbVideo": "works/_thumbs/wear-c1722d20.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/wear.mp4",
-      "works/_thumbs/wear-2.mp4",
-      "works/_thumbs/wear-3.mp4",
-      "works/_thumbs/wear-4.mp4",
-      "works/_thumbs/wear-5.mp4",
-      "works/_thumbs/wear-6.mp4"
+      "works/_thumbs/wear-c1722d20.mp4",
+      "works/_thumbs/wear-ea1045a6.mp4",
+      "works/_thumbs/wear-b000ad57.mp4",
+      "works/_thumbs/wear-fe8171d1.mp4",
+      "works/_thumbs/wear-43445363.mp4",
+      "works/_thumbs/wear-21379152.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Creative Technology/01-wear/hero.mp4": "works/_thumbs/wear.mp4",
-      "works/_web/Creative Technology/01-wear/05.mp4": "works/_thumbs/wear-2.mp4",
-      "works/_web/Creative Technology/01-wear/07.mp4": "works/_thumbs/wear-3.mp4",
-      "works/_web/Creative Technology/01-wear/08.mp4": "works/_thumbs/wear-4.mp4",
-      "works/_web/Creative Technology/01-wear/09.mp4": "works/_thumbs/wear-5.mp4",
-      "works/_web/Creative Technology/01-wear/10.mp4": "works/_thumbs/wear-6.mp4",
-      "works/_web/Creative Technology/01-wear/11.mp4": "works/_thumbs/wear-7.mp4",
-      "works/_web/Creative Technology/01-wear/12.mp4": "works/_thumbs/wear-8.mp4",
-      "works/_web/Creative Technology/01-wear/13.mp4": "works/_thumbs/wear-9.mp4",
-      "works/_web/Creative Technology/01-wear/14.mp4": "works/_thumbs/wear-10.mp4",
-      "works/_web/Creative Technology/01-wear/15.mp4": "works/_thumbs/wear-11.mp4",
-      "works/_web/Creative Technology/01-wear/lazar.mp4": "works/_thumbs/wear-12.mp4"
+      "works/_web/Creative Technology/01-wear/05.mp4": "works/_thumbs/wear-ea1045a6.mp4",
+      "works/_web/Creative Technology/01-wear/07.mp4": "works/_thumbs/wear-b000ad57.mp4",
+      "works/_web/Creative Technology/01-wear/08.mp4": "works/_thumbs/wear-fe8171d1.mp4",
+      "works/_web/Creative Technology/01-wear/09.mp4": "works/_thumbs/wear-43445363.mp4",
+      "works/_web/Creative Technology/01-wear/10.mp4": "works/_thumbs/wear-21379152.mp4",
+      "works/_web/Creative Technology/01-wear/11.mp4": "works/_thumbs/wear-da7d11ea.mp4",
+      "works/_web/Creative Technology/01-wear/12.mp4": "works/_thumbs/wear-906bab59.mp4",
+      "works/_web/Creative Technology/01-wear/13.mp4": "works/_thumbs/wear-0d42ae78.mp4",
+      "works/_web/Creative Technology/01-wear/14.mp4": "works/_thumbs/wear-66ac5adb.mp4",
+      "works/_web/Creative Technology/01-wear/15.mp4": "works/_thumbs/wear-5ce8c370.mp4",
+      "works/_web/Creative Technology/01-wear/lazar.mp4": "works/_thumbs/wear-ba5cb582.mp4"
     },
     "media": [
       "works/_web/Creative Technology/01-wear/01.png",
@@ -63,12 +69,41 @@ window.WORKS = [
       "works/_web/Creative Technology/01-wear/lazar.mp4",
       "works/_web/Creative Technology/01-wear/PAGMAR_SK-79.jpg"
     ],
-    "captions": {}
+    "captions": {
+      "1": "Laser-etched textile, full piece.",
+      "2": "Laser-etched textile, full piece.",
+      "3": "The first stage of my visual language, marked by hand over photographs of worn textures from my routes. I laid a grid over each texture: a full square marks complete wear, a small square marks partial wear, and an empty square marks no wear at all. I then continued the same method digitally.",
+      "4": "Work in progress: cutting the printed patterns by hand.",
+      "5": "The digital stage: marking wear on the grid in Illustrator.",
+      "6": "Inspiration: Desire Paths, routes worn into the ground by people walking.",
+      "7": "The visual language in motion, over the worn texture it was drawn from.",
+      "8": "Texture and grid side by side, showing the connection between the wear and its marks.",
+      "9": "The grid on its own, without the texture.",
+      "10": "Documentation of my route, from home to my destination.",
+      "11": "Laser-etched textile strip.",
+      "12": "Interface walkthrough: the opening screen.",
+      "13": "Interface walkthrough: the entry screen, with an explanation of the project.",
+      "14": "Interface walkthrough: scrolling to the second screen, where all the routes open. Each route has a code: R1 stands for Road 1, and HTF, for example, for Home to Family.",
+      "15": "Interface walkthrough: opening a single route, with its texture, grid and mapping layers.",
+      "16": "Interface walkthrough: the mapping layer of a route, and the textures beneath it.",
+      "17": "Laser-etched textile strips.",
+      "18": "Laser-etched textile strip.",
+      "19": "Laser etching the fabric.",
+      "20": "The laser-etched textile, held up at full size."
+    }
   },
   {
     "slug": "water-drop-seq",
     "category": "creative",
     "featured": true,
+    "mute": [
+      "1163956318",
+      "1163953761",
+      "works/_web/Creative Technology/02-water-drop-seq/06-.mp4",
+      "1163956280"
+    ],
+    "boxed": [],
+    "groups": [],
     "lead": true,
     "title": "Water Drop Seq",
     "year": "2026",
@@ -80,7 +115,7 @@ window.WORKS = [
       "Try it yourself": "https://shakedkleter92-ux.github.io/waterdropsequencer/",
       "Lab website": "https://www.interlab26.com/home-1-1-1-1"
     },
-    "thumb": "works/_thumbs/water-drop-seq.jpg",
+    "thumb": "works/_thumbs/water-drop-seq-662d44c3.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163956318",
     "coverClips": [],
@@ -88,7 +123,7 @@ window.WORKS = [
       "1163956318"
     ],
     "clips": {
-      "works/_web/Creative Technology/02-water-drop-seq/4.mp4": "works/_thumbs/water-drop-seq.mp4"
+      "works/_web/Creative Technology/02-water-drop-seq/06-.mp4": "works/_thumbs/water-drop-seq-d339321f.mp4"
     },
     "media": [
       {
@@ -99,8 +134,8 @@ window.WORKS = [
       {
         "vimeo": "1163953761"
       },
-      "works/_web/Creative Technology/02-water-drop-seq/4.mp4",
       "works/_web/Creative Technology/02-water-drop-seq/05-3.JPG",
+      "works/_web/Creative Technology/02-water-drop-seq/06-.mp4",
       {
         "vimeo": "1163956280"
       },
@@ -114,24 +149,30 @@ window.WORKS = [
       "works/_web/Creative Technology/02-water-drop-seq/poster 50_70.png"
     ],
     "captions": {
-      "2": "The first exercise, Zoom In / Zoom Out: I chose ink and water as my material, and each time blew a little more air on a drop of ink and water. That growing force was my way of zooming in and out.",
-      "3": "A poster that asks you to come closer: I took the shapes I had made and manipulated each one differently (rotating, flipping, mirroring) to create a whole series of new symbols.",
-      "5": "Viewers at the presentation trying my initial process: dripping drops of ink and water, then blowing on them.",
-      "6": "The hands-on setup at the project presentation.",
-      "8": "The hands-on setup for trying the process.",
-      "9": "Viewers trying the process at the presentation.",
-      "10": "Running the interface from the computer.",
-      "11": "The interactive interface for playing sequences.",
-      "12": "The final output: a sequence the user plays with the symbols in the interface is sent as a command to the machine, which creates it as a visual sequence on a piece of fabric.",
-      "13": "The machine I built: an Arduino connected to a pump and a valve releases measured amounts of ink, like musical notes, following the user's command from the computer.",
-      "14": "The final output beside the first experiment it all began with.",
-      "15": "The full poster for the research lab's second exercise, Zoom In: I took the shapes I had made and manipulated each one differently (rotating, flipping, mirroring) to create a whole series of new symbols."
+      "1": "Documentation of the project: the process, the interface and the final result.",
+      "2": "The first exercise, Zoom In / Zoom Out, made in a sensory research lab that explored the sense of direction. With an open brief for material and medium, I abstracted the idea into the direction of ink on paper, creating shapes by blowing on it.",
+      "3": "A detail of the poster from the lab's second exercise, whose brief was a poster that makes the viewer come closer. I took the symbols I had created and manipulated their directions, producing new shapes that ask to be examined up close.",
+      "4": "At the project presentation, I let everyone try the initial process that the whole project grew from.",
+      "5": "The setup I prepared for the hands-on experience at the presentation.",
+      "7": "Screen recording of the sequencer interface.",
+      "6": "The machine in action, dripping the ink after a sequence is released from the musical interface I created.",
+      "8": "The ink after the viewers tried it.",
+      "9": "Experiments made by viewers at the project presentation.",
+      "10": "Me operating the interface.",
+      "11": "The main screen of the interface.",
+      "12": "The physical ink sequence, after it came out of the drip machine.",
+      "13": "The machine itself, with an Arduino and a pump that draws ink and releases it in drops. The interface controls it: each selected symbol releases a different amount of ink.",
+      "14": "The final sequence beside the first result it all began with.",
+      "15": "The full poster from the second exercise, made to draw the viewer closer."
     }
   },
   {
     "slug": "music-live-reactive",
     "category": "creative",
     "featured": true,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Music Live Reactive",
     "year": "2026",
@@ -143,27 +184,28 @@ window.WORKS = [
     },
     "links": {},
     "thumb": null,
-    "thumbVideo": "works/_thumbs/music-live-reactive.mp4",
+    "thumbVideo": "works/_thumbs/music-live-reactive-36e1fd3b.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/music-live-reactive.mp4",
-      "works/_thumbs/music-live-reactive-2.mp4",
-      "works/_thumbs/music-live-reactive-3.mp4",
-      "works/_thumbs/music-live-reactive-4.mp4",
-      "works/_thumbs/music-live-reactive-5.mp4",
-      "works/_thumbs/music-live-reactive-6.mp4"
+      "works/_thumbs/music-live-reactive-36e1fd3b.mp4",
+      "works/_thumbs/music-live-reactive-ff58633f.mp4",
+      "works/_thumbs/music-live-reactive-0a6f21b5.mp4",
+      "works/_thumbs/music-live-reactive-3f81ba05.mp4",
+      "works/_thumbs/music-live-reactive-c1c8cdf8.mp4",
+      "works/_thumbs/music-live-reactive-ea303bca.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Creative Technology/03-music live reactive/1-1920_1080.mp4": "works/_thumbs/music-live-reactive.mp4",
-      "works/_web/Creative Technology/03-music live reactive/2-1920_1080.mp4": "works/_thumbs/music-live-reactive-2.mp4",
-      "works/_web/Creative Technology/03-music live reactive/3-1920_1080.mp4": "works/_thumbs/music-live-reactive-3.mp4",
-      "works/_web/Creative Technology/03-music live reactive/4-1920_1080.mp4": "works/_thumbs/music-live-reactive-4.mp4",
-      "works/_web/Creative Technology/03-music live reactive/5-1920_1080.mp4": "works/_thumbs/music-live-reactive-5.mp4",
-      "works/_web/Creative Technology/03-music live reactive/6-1920_1080.mp4": "works/_thumbs/music-live-reactive-6.mp4",
-      "works/_web/Creative Technology/03-music live reactive/7-1920_1080.mp4": "works/_thumbs/music-live-reactive-7.mp4",
-      "works/_web/Creative Technology/03-music live reactive/8-1920_1080.mp4": "works/_thumbs/music-live-reactive-8.mp4",
-      "works/_web/Creative Technology/03-music live reactive/9-1920_1080.mp4": "works/_thumbs/music-live-reactive-9.mp4"
+      "works/_web/Creative Technology/03-music live reactive/2-1920_1080.mp4": "works/_thumbs/music-live-reactive-ff58633f.mp4",
+      "works/_web/Creative Technology/03-music live reactive/3-1920_1080.mp4": "works/_thumbs/music-live-reactive-0a6f21b5.mp4",
+      "works/_web/Creative Technology/03-music live reactive/4-1920_1080.mp4": "works/_thumbs/music-live-reactive-3f81ba05.mp4",
+      "works/_web/Creative Technology/03-music live reactive/5-1920_1080.mp4": "works/_thumbs/music-live-reactive-c1c8cdf8.mp4",
+      "works/_web/Creative Technology/03-music live reactive/6-1920_1080.mp4": "works/_thumbs/music-live-reactive-ea303bca.mp4",
+      "works/_web/Creative Technology/03-music live reactive/7-1920_1080.mp4": "works/_thumbs/music-live-reactive-260cc0b9.mp4",
+      "works/_web/Creative Technology/03-music live reactive/8-1920_1080.mp4": "works/_thumbs/music-live-reactive-7456085b.mp4",
+      "works/_web/Creative Technology/03-music live reactive/9-1920_1080.mp4": "works/_thumbs/music-live-reactive-d6b5d2e6.mp4",
+      "works/_web/Creative Technology/03-music live reactive/IMG_8327.mp4": "works/_thumbs/music-live-reactive-92cf5925.mp4",
+      "works/_web/Creative Technology/03-music live reactive/IMG_8329.mp4": "works/_thumbs/music-live-reactive-d1cf41c8.mp4"
     },
     "media": [
       "works/_web/Creative Technology/03-music live reactive/1-1920_1080.mp4",
@@ -174,14 +216,31 @@ window.WORKS = [
       "works/_web/Creative Technology/03-music live reactive/6-1920_1080.mp4",
       "works/_web/Creative Technology/03-music live reactive/7-1920_1080.mp4",
       "works/_web/Creative Technology/03-music live reactive/8-1920_1080.mp4",
-      "works/_web/Creative Technology/03-music live reactive/9-1920_1080.mp4"
+      "works/_web/Creative Technology/03-music live reactive/9-1920_1080.mp4",
+      "works/_web/Creative Technology/03-music live reactive/IMG_8327.mp4",
+      "works/_web/Creative Technology/03-music live reactive/IMG_8329.mp4"
     ],
-    "captions": {}
+    "captions": {
+      "1": "Switching between saved presets in the control interface, each one reacting to the music in real time.",
+      "2": "A wireframe flower that shifts color to the music in real time, with and without the kaleidoscope effect.",
+      "3": "Changing the lighting of the scene while the flowers react to the music.",
+      "4": "Turning on the kaleidoscope effect, with colors that change to the music in real time.",
+      "5": "A kaleidoscope of 3D flowers reacting to the music in real time.",
+      "6": "A kaleidoscope of 3D flowers reacting to the music in real time.",
+      "7": "A translucent \"ghost\" material, with and without the kaleidoscope effect, reacting to the music in real time.",
+      "8": "A gold material, with and without the kaleidoscope effect, reacting to the music in real time.",
+      "9": "Trying different materials on the flowers, including transparent glass.",
+      "10": "The system running live on the screens at the wedding, reacting to the music in real time.",
+      "11": "The system running live on the screens at the wedding, reacting to the music in real time."
+    }
   },
   {
     "slug": "interactive-album",
     "category": "creative",
     "featured": true,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Vicious Delicious",
     "year": "2026",
@@ -192,7 +251,7 @@ window.WORKS = [
     "links": {
       "Try it yourself": "https://shakedkleter92-ux.github.io/InteractiveAlbum_InfectedMushroom/"
     },
-    "thumb": "works/_thumbs/interactive-album.jpg",
+    "thumb": "works/_thumbs/interactive-album-30ca1025.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163953273",
     "coverClips": [],
@@ -210,21 +269,37 @@ window.WORKS = [
       },
       "works/_web/Creative Technology/04-Interactive album/1.png"
     ],
-    "captions": {}
+    "captions": {
+      "1": "The interface tracking both hands in real time.",
+      "2": "Using the interface in real time with touch-free hand gestures. MediaPipe technology detects the skeleton of the hand, and its movements make the selections in the digital interface.",
+      "3": "The code behind the interface, with the album's track list."
+    }
   },
   {
     "slug": "monsters",
     "category": "creative",
     "featured": false,
+    "mute": [
+      "1163952952",
+      "1163953011",
+      "1163953039",
+      "1163952979"
+    ],
+    "boxed": [],
+    "groups": [
+      4,
+      4,
+      2
+    ],
     "lead": false,
     "title": "Monsters",
     "year": "2025",
     "role": "3D artist",
-    "desc": "A digital archive of procedurally generated creatures. This project explores organic forms and synthetic textures using Blender and Three.js.",
+    "desc": "Four two-headed monsters, sculpted in 3D as my own interpretation of folk tales from different countries that use fear to tell a story. Like ancient figurines made to frighten and carry a message, each one lives in a setting that reflects the country its tale comes from. The two heads embody conflict, which always begins with more than one choice.",
     "process": "",
     "credits": {},
     "links": {},
-    "thumb": "works/_thumbs/monsters.jpg",
+    "thumb": "works/_thumbs/monsters-d7ab0b87.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163952952",
     "coverClips": [],
@@ -239,26 +314,44 @@ window.WORKS = [
       {
         "vimeo": "1163952952"
       },
-      "works/_web/Creative Technology/07-monsters/02-1.png",
       {
         "vimeo": "1163953011"
       },
-      "works/_web/Creative Technology/07-monsters/04-Screenshot 2025-09-14 at 12.24.17.png",
       {
         "vimeo": "1163953039"
       },
-      "works/_web/Creative Technology/07-monsters/06-Screenshot 2025-09-14 at 12.24.26.png",
       {
         "vimeo": "1163952979"
       },
-      "works/_web/Creative Technology/07-monsters/08-Screenshot 2025-09-14 at 12.25.18 2.png"
+      "works/_web/Creative Technology/07-monsters/02-1.png",
+      "works/_web/Creative Technology/07-monsters/04-Screenshot 2025-09-14 at 12.24.17.png",
+      "works/_web/Creative Technology/07-monsters/06-Screenshot 2025-09-14 at 12.24.26.png",
+      "works/_web/Creative Technology/07-monsters/08-Screenshot 2025-09-14 at 12.25.18 2.png",
+      "works/_web/Creative Technology/07-monsters/af3f5c592f18114953159cdc58de86179427b1a783a26100762d475f3316ebea.png",
+      "works/_web/Creative Technology/07-monsters/cfcb1b80f014951031cf248eca77a357763027dc3cf3c9202c5619e3963194c0.png"
     ],
-    "captions": {}
+    "captions": {
+      "1": "Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.",
+      "2": "Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.",
+      "3": "Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.",
+      "4": "Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.",
+      "5": "The 3D model I sculpted, in its raw form.",
+      "6": "A raw view of the 3D models in the software.",
+      "7": "A raw view of the 3D model, showing its separate parts in different colors.",
+      "8": "A raw close-up view of the 3D model.",
+      "9": "The original submission, presented during my studies: looping videos on screens, like figurines in a digital museum.",
+      "10": "The original submission, presented during my studies: looping videos on screens, like figurines in a digital museum."
+    }
   },
   {
     "slug": "particle-systems",
     "category": "creative",
     "featured": false,
+    "mute": [
+      "works/_web/Creative Technology/Particle Systems/matrix.mp4"
+    ],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Particle Systems",
     "year": "2026",
@@ -268,27 +361,40 @@ window.WORKS = [
     "credits": {},
     "links": {},
     "thumb": null,
-    "thumbVideo": "works/_thumbs/particle-systems.mp4",
+    "thumbVideo": "works/_thumbs/particle-systems-9c70efaa.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/particle-systems.mp4",
-      "works/_thumbs/particle-systems-2.mp4"
+      "works/_thumbs/particle-systems-9c70efaa.mp4",
+      "works/_thumbs/particle-systems-6a91e0e8.mp4",
+      "works/_thumbs/particle-systems-468d9dcd.mp4",
+      "works/_thumbs/particle-systems-9c43f50b.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Creative Technology/Particle Systems/1.mp4": "works/_thumbs/particle-systems.mp4",
-      "works/_web/Creative Technology/Particle Systems/2.mp4": "works/_thumbs/particle-systems-2.mp4"
+      "works/_web/Creative Technology/Particle Systems/sand.mp4": "works/_thumbs/particle-systems-6a91e0e8.mp4",
+      "works/_web/Creative Technology/Particle Systems/water2.mp4": "works/_thumbs/particle-systems-468d9dcd.mp4",
+      "works/_web/Creative Technology/Particle Systems/water.mp4": "works/_thumbs/particle-systems-9c43f50b.mp4"
     },
     "media": [
-      "works/_web/Creative Technology/Particle Systems/1.mp4",
-      "works/_web/Creative Technology/Particle Systems/2.mp4"
+      "works/_web/Creative Technology/Particle Systems/matrix.mp4",
+      "works/_web/Creative Technology/Particle Systems/sand.mp4",
+      "works/_web/Creative Technology/Particle Systems/water2.mp4",
+      "works/_web/Creative Technology/Particle Systems/water.mp4"
     ],
-    "captions": {}
+    "captions": {
+      "1": "A live image of me, made entirely of particles. MediaPipe tracks my hands through the camera, and the particles respond to their movement in real time.",
+      "2": "Sand, recreated in code with particles. It responds in real time to hand movements tracked through the camera with MediaPipe.",
+      "3": "Clear water, recreated in code with particles. It responds in real time to hand movements tracked through the camera with MediaPipe.",
+      "4": "Dark, reflective water, recreated in code with particles. It responds in real time to hand movements tracked through the camera with MediaPipe."
+    }
   },
   {
     "slug": "spacetech",
     "category": "digital",
     "featured": false,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": true,
     "title": "Spacetech",
     "year": "2025",
@@ -297,7 +403,7 @@ window.WORKS = [
     "process": "",
     "credits": {},
     "links": {},
-    "thumb": "works/_thumbs/spacetech.jpg",
+    "thumb": "works/_thumbs/spacetech-9039c9e6.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163953071",
     "coverClips": [],
@@ -340,15 +446,23 @@ window.WORKS = [
     "slug": "re-frame",
     "category": "digital",
     "featured": false,
+    "mute": [
+      "1163953145",
+      "1163953098"
+    ],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Re-Frame",
     "year": "2025",
     "role": "Visual design",
-    "desc": "An experimental interface challenging the concept of \"truth\" in digital media. Interactive layers of distortion reveal hidden messages.",
+    "desc": "An interactive interface about how information is framed. Like a matryoshka, every topic opens into many sources that tell different, sometimes contradictory, and not always reliable sides of the same story, leaving users to question what to believe.",
     "process": "",
-    "credits": {},
+    "credits": {
+      "Collaboration": "Evelyn Borochkin"
+    },
     "links": {},
-    "thumb": "works/_thumbs/re-frame.jpg",
+    "thumb": "works/_thumbs/re-frame-574127a1.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163953145",
     "coverClips": [],
@@ -369,12 +483,22 @@ window.WORKS = [
       "works/_web/Digital & Interactive Design/05-re-frame/05-IMG_5807.jpeg",
       "works/_web/Digital & Interactive Design/05-re-frame/06-Screenshot 2025-08-10 at 15.54.43.png"
     ],
-    "captions": {}
+    "captions": {
+      "1": "Our interface shown on a tablet, surrounded by the project's stickers.",
+      "2": "The label and branding we placed on the wall.",
+      "3": "A walkthrough of the interface, which works like a matryoshka. Choosing an image leads to one source that tells one side of a story, and inside each topic are many more sources: varied, sometimes contradictory, and not necessarily reliable. It is all a matter of how information is framed, and of knowing what to believe.",
+      "4": "Our installation at the project submission, with the interface running, at the School of Design, University of Haifa.",
+      "5": "Evelyn Borochkin, my project partner, and I presenting the project at the School of Design, University of Haifa.",
+      "6": "The opening screen of the interface."
+    }
   },
   {
     "slug": "looney-gov",
     "category": "digital",
     "featured": false,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Looney Gov",
     "year": "2026",
@@ -385,7 +509,7 @@ window.WORKS = [
     "links": {
       "Try it yourself": "https://shakedkleter92-ux.github.io/LooneyGov/"
     },
-    "thumb": "works/_thumbs/looney-gov.jpg",
+    "thumb": "works/_thumbs/looney-gov-e41ab71c.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163952661",
     "coverClips": [],
@@ -414,6 +538,11 @@ window.WORKS = [
     "slug": "clickbait",
     "category": "digital",
     "featured": false,
+    "mute": [
+      "1163952724"
+    ],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Clickbait",
     "year": "2024",
@@ -426,7 +555,7 @@ window.WORKS = [
       "Instructor": "Ronit Raziel"
     },
     "links": {},
-    "thumb": "works/_thumbs/clickbait.jpg",
+    "thumb": "works/_thumbs/clickbait-32081936.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163952724",
     "coverClips": [],
@@ -446,12 +575,24 @@ window.WORKS = [
       "works/_web/Digital & Interactive Design/09-clickbait/07-Screenshot 2025-06-13 at 10.17.10.png",
       "works/_web/Digital & Interactive Design/09-clickbait/08-Screenshot 2025-06-13 at 10.07_edited.png"
     ],
-    "captions": {}
+    "captions": {
+      "1": "A walkthrough of the Clickbait website.",
+      "2": "Home page detail: the chrome logo and the music player.",
+      "3": "The home page.",
+      "4": "The albums section, with links to streaming platforms.",
+      "5": "The tour section, with custom-designed tickets.",
+      "6": "The three album covers.",
+      "7": "Merchandise we created for the fictional artist. The brief was to design a website for a singer of our own invention, so we created everything, from the name and logo to the full identity.",
+      "8": "The chrome 3D character, the face of the artist."
+    }
   },
   {
     "slug": "90frame-app",
     "category": "digital",
     "featured": true,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "90frame",
     "year": "2026",
@@ -463,32 +604,31 @@ window.WORKS = [
       "Try the app": "https://shakedkleter92-ux.github.io/frame90/frame.html"
     },
     "thumb": null,
-    "thumbVideo": "works/_thumbs/90frame-app.mp4",
+    "thumbVideo": "works/_thumbs/90frame-app-2cfed956.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/90frame-app.mp4",
-      "works/_thumbs/90frame-app-2.mp4",
-      "works/_thumbs/90frame-app-3.mp4",
-      "works/_thumbs/90frame-app-4.mp4",
-      "works/_thumbs/90frame-app-5.mp4",
-      "works/_thumbs/90frame-app-6.mp4"
+      "works/_thumbs/90frame-app-2cfed956.mp4",
+      "works/_thumbs/90frame-app-ec7652a2.mp4",
+      "works/_thumbs/90frame-app-31149c42.mp4",
+      "works/_thumbs/90frame-app-31eac66c.mp4",
+      "works/_thumbs/90frame-app-373379f2.mp4",
+      "works/_thumbs/90frame-app-83b255e6.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Digital & Interactive Design/90frame_app/hero.mp4": "works/_thumbs/90frame-app.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/2walkthrogh.mp4": "works/_thumbs/90frame-app-2.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/3.mp4": "works/_thumbs/90frame-app-3.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/4.mp4": "works/_thumbs/90frame-app-4.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/6.mp4": "works/_thumbs/90frame-app-5.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/7.mp4": "works/_thumbs/90frame-app-6.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/8walkthrogh.mp4": "works/_thumbs/90frame-app-7.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/9.mp4": "works/_thumbs/90frame-app-8.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/10walkthrogh.mp4": "works/_thumbs/90frame-app-9.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/11.mp4": "works/_thumbs/90frame-app-10.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/12.mp4": "works/_thumbs/90frame-app-11.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/13.mp4": "works/_thumbs/90frame-app-12.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/14.mp4": "works/_thumbs/90frame-app-13.mp4",
-      "works/_web/Digital & Interactive Design/90frame_app/15.mp4": "works/_thumbs/90frame-app-14.mp4"
+      "works/_web/Digital & Interactive Design/90frame_app/2walkthrogh.mp4": "works/_thumbs/90frame-app-ec7652a2.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/3.mp4": "works/_thumbs/90frame-app-31149c42.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/4.mp4": "works/_thumbs/90frame-app-31eac66c.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/6.mp4": "works/_thumbs/90frame-app-373379f2.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/7.mp4": "works/_thumbs/90frame-app-83b255e6.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/8walkthrogh.mp4": "works/_thumbs/90frame-app-d6cdaab9.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/9.mp4": "works/_thumbs/90frame-app-9dbb7762.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/10walkthrogh.mp4": "works/_thumbs/90frame-app-99916da5.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/11.mp4": "works/_thumbs/90frame-app-13f8b6d4.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/12.mp4": "works/_thumbs/90frame-app-43c88110.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/13.mp4": "works/_thumbs/90frame-app-bd821ecf.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/14.mp4": "works/_thumbs/90frame-app-2eae1879.mp4",
+      "works/_web/Digital & Interactive Design/90frame_app/15.mp4": "works/_thumbs/90frame-app-fd194801.mp4"
     },
     "media": [
       "works/_web/Digital & Interactive Design/90frame_app/2walkthrogh.mp4",
@@ -525,6 +665,9 @@ window.WORKS = [
     "slug": "minip-app",
     "category": "digital",
     "featured": true,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "minip",
     "year": "2026",
@@ -536,16 +679,16 @@ window.WORKS = [
       "Try the app": "https://shakedkleter92-ux.github.io/mini-p/"
     },
     "thumb": null,
-    "thumbVideo": "works/_thumbs/minip-app.mp4",
+    "thumbVideo": "works/_thumbs/minip-app-d7b14eaa.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/minip-app.mp4",
-      "works/_thumbs/minip-app-2.mp4"
+      "works/_thumbs/minip-app-d7b14eaa.mp4",
+      "works/_thumbs/minip-app-f288d667.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Digital & Interactive Design/minip app/02.mp4": "works/_thumbs/minip-app.mp4",
-      "works/_web/Digital & Interactive Design/minip app/04.mp4": "works/_thumbs/minip-app-2.mp4"
+      "works/_web/Digital & Interactive Design/minip app/02.mp4": "works/_thumbs/minip-app-d7b14eaa.mp4",
+      "works/_web/Digital & Interactive Design/minip app/04.mp4": "works/_thumbs/minip-app-f288d667.mp4"
     },
     "media": [
       "works/_web/Digital & Interactive Design/minip app/hero.png",
@@ -569,6 +712,53 @@ window.WORKS = [
     }
   },
   {
+    "slug": "pixelmaker-app",
+    "category": "digital",
+    "featured": false,
+    "mute": [],
+    "boxed": [
+      "works/_web/Digital & Interactive Design/pixelmaker_app/walkthrough-02-busstop-nightbus-guitar.mp4"
+    ],
+    "groups": [],
+    "lead": false,
+    "title": "Pixel Maker",
+    "year": "2026",
+    "role": "Creative coding · Interactive design · App development",
+    "desc": "Pixel Maker is an interactive camera application that transforms live video, photos, and uploaded videos into pixel art. Users can experiment with different pixel sizes and choose from a selection of classic pixel art color palettes to create their own visual interpretations. The application was developed through creative coding using Claude.",
+    "process": "",
+    "credits": {},
+    "links": {
+      "Try the app": "https://shakedkleter92-ux.github.io/pixel-maker/"
+    },
+    "thumb": null,
+    "thumbVideo": "works/_thumbs/pixelmaker-app-fa0b23cd.mp4",
+    "thumbVimeo": null,
+    "coverClips": [
+      "works/_thumbs/pixelmaker-app-fa0b23cd.mp4",
+      "works/_thumbs/pixelmaker-app-28f21e05.mp4",
+      "works/_thumbs/pixelmaker-app-dba94f18.mp4",
+      "works/_thumbs/pixelmaker-app-a83ec426.mp4"
+    ],
+    "coverVimeos": [],
+    "clips": {
+      "works/_web/Digital & Interactive Design/pixelmaker_app/Comp 2.mp4": "works/_thumbs/pixelmaker-app-28f21e05.mp4",
+      "works/_web/Digital & Interactive Design/pixelmaker_app/Comp 3_1.mp4": "works/_thumbs/pixelmaker-app-dba94f18.mp4",
+      "works/_web/Digital & Interactive Design/pixelmaker_app/walkthrough-02-busstop-nightbus-guitar.mp4": "works/_thumbs/pixelmaker-app-a83ec426.mp4"
+    },
+    "media": [
+      "works/_web/Digital & Interactive Design/pixelmaker_app/Comp 1.mp4",
+      "works/_web/Digital & Interactive Design/pixelmaker_app/Comp 2.mp4",
+      "works/_web/Digital & Interactive Design/pixelmaker_app/Comp 3_1.mp4",
+      "works/_web/Digital & Interactive Design/pixelmaker_app/walkthrough-02-busstop-nightbus-guitar.mp4"
+    ],
+    "captions": {
+      "1": "Opening the app and using the live camera: changing the pixel size and the color palette.",
+      "2": "Trying different color palettes while recording video.",
+      "3": "Uploading an image, choosing a palette, and viewing the results in the app's gallery.",
+      "4": "A full walkthrough of the app: video, photo and upload modes, and downloading the result."
+    }
+  },
+  {
     "slug": "eco-ego",
     "category": "visual",
     "featured": false,
@@ -580,19 +770,22 @@ window.WORKS = [
     "credits": {},
     "links": {},
     "thumb": null,
-    "thumbVideo": "works/_thumbs/eco-ego.mp4",
+    "thumbVideo": "works/_thumbs/eco-ego-3eabaf5f.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/eco-ego.mp4"
+      "works/_thumbs/eco-ego-3eabaf5f.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Visual Design/06-vidio_create/eco_ego.mp4": "works/_thumbs/eco-ego.mp4"
+      "works/_web/Visual Design/06-vidio_create/eco_ego.mp4": "works/_thumbs/eco-ego-3eabaf5f.mp4"
     },
     "media": [
       "works/_web/Visual Design/06-vidio_create/eco_ego.mp4"
     ],
-    "captions": {}
+    "mute": [],
+    "captions": {
+      "1": "The full film."
+    }
   },
   {
     "slug": "fruit-rush",
@@ -608,24 +801,27 @@ window.WORKS = [
     },
     "links": {},
     "thumb": null,
-    "thumbVideo": "works/_thumbs/fruit-rush.mp4",
+    "thumbVideo": "works/_thumbs/fruit-rush-7584d87b.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/fruit-rush.mp4"
+      "works/_thumbs/fruit-rush-7584d87b.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Visual Design/06-vidio_create/fruit rush.mp4": "works/_thumbs/fruit-rush.mp4"
+      "works/_web/Visual Design/06-vidio_create/fruit rush.mp4": "works/_thumbs/fruit-rush-7584d87b.mp4"
     },
     "media": [
       "works/_web/Visual Design/06-vidio_create/fruit rush.mp4"
     ],
-    "captions": {}
+    "mute": [],
+    "captions": {
+      "1": "The full stop-motion film."
+    }
   },
   {
     "slug": "perfect-circle",
     "category": "visual",
-    "featured": false,
+    "featured": true,
     "title": "Perfect Circle",
     "year": "2026",
     "role": "Video art · Visual storytelling",
@@ -634,24 +830,30 @@ window.WORKS = [
     "credits": {},
     "links": {},
     "thumb": null,
-    "thumbVideo": "works/_thumbs/perfect-circle.mp4",
+    "thumbVideo": "works/_thumbs/perfect-circle-f68230e5.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/perfect-circle.mp4"
+      "works/_thumbs/perfect-circle-f68230e5.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Visual Design/06-vidio_create/perfect circle.mp4": "works/_thumbs/perfect-circle.mp4"
+      "works/_web/Visual Design/06-vidio_create/perfect circle.mp4": "works/_thumbs/perfect-circle-f68230e5.mp4"
     },
     "media": [
       "works/_web/Visual Design/06-vidio_create/perfect circle.mp4"
     ],
-    "captions": {}
+    "mute": [],
+    "captions": {
+      "1": "The full film."
+    }
   },
   {
     "slug": "atomic-font",
     "category": "visual",
     "featured": false,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Atomic Font",
     "year": "2025",
@@ -660,7 +862,7 @@ window.WORKS = [
     "process": "Developed as part of a typography course exercise focused on creating an original grid system and defining rules for constructing and connecting letterforms within it.",
     "credits": {},
     "links": {},
-    "thumb": "works/_thumbs/atomic-font.jpg",
+    "thumb": "works/_thumbs/atomic-font-1e1c40fb.jpg",
     "thumbVideo": null,
     "thumbVimeo": "1163952898",
     "coverClips": [],
@@ -676,18 +878,65 @@ window.WORKS = [
       },
       {
         "vimeo": "1163952917"
-      }
+      },
+      "works/_web/Visual Design/08-atomic-font/letters with grid/א.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ב.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ג.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ד.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ה.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ו.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ז.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ח (2).svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ט.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/י.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/כ.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ל.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/מ.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/נ.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ס.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ע.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/פ.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/צ.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ק.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ר.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ש.svg",
+      "works/_web/Visual Design/08-atomic-font/letters with grid/ת.svg"
     ],
     "captions": {
       "1": "Type specimen poster for the Atomic Font.",
       "2": "Motion study: the Hebrew word for \"crash!\", animated with the font's letter system.",
-      "3": "Motion study: the Hebrew word for \"boom!\", animated with the font's letter system."
+      "3": "Motion study: the Hebrew word for \"boom!\", animated with the font's letter system.",
+      "4": "The letter Alef (א) on the circular grid.",
+      "5": "The letter Bet (ב) on the circular grid.",
+      "6": "The letter Gimel (ג) on the circular grid.",
+      "7": "The letter Dalet (ד) on the circular grid.",
+      "8": "The letter He (ה) on the circular grid.",
+      "9": "The letter Vav (ו) on the circular grid.",
+      "10": "The letter Zayin (ז) on the circular grid.",
+      "11": "The letter Het (ח) on the circular grid.",
+      "12": "The letter Tet (ט) on the circular grid.",
+      "13": "The letter Yod (י) on the circular grid.",
+      "14": "The letter Kaf (כ) on the circular grid.",
+      "15": "The letter Lamed (ל) on the circular grid.",
+      "16": "The letter Mem (מ) on the circular grid.",
+      "17": "The letter Nun (נ) on the circular grid.",
+      "18": "The letter Samekh (ס) on the circular grid.",
+      "19": "The letter Ayin (ע) on the circular grid.",
+      "20": "The letter Pe (פ) on the circular grid.",
+      "21": "The letter Tsadi (צ) on the circular grid.",
+      "22": "The letter Qof (ק) on the circular grid.",
+      "23": "The letter Resh (ר) on the circular grid.",
+      "24": "The letter Shin (ש) on the circular grid.",
+      "25": "The letter Tav (ת) on the circular grid."
     }
   },
   {
     "slug": "aerial-type",
     "category": "visual",
-    "featured": false,
+    "featured": true,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Man Is a Tree of the Field",
     "year": "2025",
@@ -696,7 +945,7 @@ window.WORKS = [
     "process": "Created as part of a typography course exercise exploring ready-made materials as a starting point for developing new typographic systems. Aerial imagery sourced from Google Earth served as the foundation for the letterform collection.",
     "credits": {},
     "links": {},
-    "thumb": "works/_thumbs/aerial-type.jpg",
+    "thumb": "works/_thumbs/aerial-type-a2b2c768.jpg",
     "thumbVideo": null,
     "thumbVimeo": null,
     "coverClips": [],
@@ -704,17 +953,78 @@ window.WORKS = [
     "clips": {},
     "media": [
       "works/_web/Visual Design/09-aerial-type/001.png",
-      "works/_web/Visual Design/09-aerial-type/002.png"
+      "works/_web/Visual Design/09-aerial-type/002.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/ain.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/alef.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/bet.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/daled.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/gimel.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/hai.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/hait.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/kaf.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/kaf_sofit.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/kof.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/lamed.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/mem.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/mem_sofit.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/non.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/non_sofit.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/pay.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/raish.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/samech.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/shin.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/taf.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/tet.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/tzadik.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/tzadik_sofit.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/vav.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/yod.png",
+      "works/_web/Visual Design/09-aerial-type/all letters/zain.png",
+      "works/_web/Visual Design/09-aerial-type/origin_letters/hai.jpg",
+      "works/_web/Visual Design/09-aerial-type/origin_letters/het.png",
+      "works/_web/Visual Design/09-aerial-type/origin_letters/taf.jpg"
     ],
     "captions": {
       "1": "The full typeface: every letter from Aleph to Tav, final forms included.",
-      "2": "A poster set in the typeface, spelling the well-known Hebrew phrase \"Man is a tree of the field\"."
+      "2": "A poster set in the typeface, spelling the well-known Hebrew phrase \"Man is a tree of the field\".",
+      "3": "The letter Ayin (ע), found in the paths around agricultural fields.",
+      "4": "The letter Alef (א), found in the paths around agricultural fields.",
+      "5": "The letter Bet (ב), found in the paths around agricultural fields.",
+      "6": "The letter Dalet (ד), found in the paths around agricultural fields.",
+      "7": "The letter Gimel (ג), found in the paths around agricultural fields.",
+      "8": "The letter He (ה), found in the paths around agricultural fields.",
+      "9": "The letter Het (ח), found in the paths around agricultural fields.",
+      "10": "The letter Kaf (כ), found in the paths around agricultural fields.",
+      "11": "The letter Final Kaf (ך), found in the paths around agricultural fields.",
+      "12": "The letter Qof (ק), found in the paths around agricultural fields.",
+      "13": "The letter Lamed (ל), found in the paths around agricultural fields.",
+      "14": "The letter Mem (מ), found in the paths around agricultural fields.",
+      "15": "The letter Final Mem (ם), found in the paths around agricultural fields.",
+      "16": "The letter Nun (נ), found in the paths around agricultural fields.",
+      "17": "The letter Final Nun (ן), found in the paths around agricultural fields.",
+      "18": "The letter Pe (פ), found in the paths around agricultural fields.",
+      "19": "The letter Resh (ר), found in the paths around agricultural fields.",
+      "20": "The letter Samekh (ס), found in the paths around agricultural fields.",
+      "21": "The letter Shin (ש), found in the paths around agricultural fields.",
+      "22": "The letter Tav (ת), found in the paths around agricultural fields.",
+      "23": "The letter Tet (ט), found in the paths around agricultural fields.",
+      "24": "The letter Tsadi (צ), found in the paths around agricultural fields.",
+      "25": "The letter Final Tsadi (ץ), found in the paths around agricultural fields.",
+      "26": "The letter Vav (ו), found in the paths around agricultural fields.",
+      "27": "The letter Yod (י), found in the paths around agricultural fields.",
+      "28": "The letter Zayin (ז), found in the paths around agricultural fields.",
+      "29": "The original aerial image in which I found the letter He (ה).",
+      "30": "The original aerial image in which I found the letter Het (ח).",
+      "31": "The original aerial image in which I found the letter Tav (ת)."
     }
   },
   {
     "slug": "haifa-uni-branding",
     "category": "visual",
     "featured": false,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Haifa Uni Branding",
     "year": "2026",
@@ -723,7 +1033,7 @@ window.WORKS = [
     "process": "Illustrated the entire pixel-art collection independently in Aseprite, developing a visual language that connects the university’s identity with the city’s recognizable landmarks.",
     "credits": {},
     "links": {},
-    "thumb": "works/_thumbs/haifa-uni-branding.jpg",
+    "thumb": "works/_thumbs/haifa-uni-branding-f6dbf267.jpg",
     "thumbVideo": null,
     "thumbVimeo": null,
     "coverClips": [],
@@ -775,7 +1085,10 @@ window.WORKS = [
   {
     "slug": "hand-ilusrtitad-teqnics",
     "category": "visual",
-    "featured": false,
+    "featured": true,
+    "mute": [],
+    "boxed": [],
+    "groups": [],
     "lead": false,
     "title": "Hand Illustration Techniques",
     "year": "2026",
@@ -785,21 +1098,42 @@ window.WORKS = [
     "credits": {},
     "links": {},
     "thumb": null,
-    "thumbVideo": "works/_thumbs/hand-ilusrtitad-teqnics.mp4",
+    "thumbVideo": "works/_thumbs/hand-ilusrtitad-teqnics-b2d1ff5d.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/hand-ilusrtitad-teqnics.mp4",
-      "works/_thumbs/hand-ilusrtitad-teqnics-2.mp4"
+      "works/_thumbs/hand-ilusrtitad-teqnics-b2d1ff5d.mp4",
+      "works/_thumbs/hand-ilusrtitad-teqnics-b2e0ffc6.mp4",
+      "works/_thumbs/hand-ilusrtitad-teqnics-4dac8a58.mp4",
+      "works/_thumbs/hand-ilusrtitad-teqnics-8dd6eddb.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Visual Design/hand_ilusrtitad_teqnics/HIGH Q 1080 HD_ multi.mp4": "works/_thumbs/hand-ilusrtitad-teqnics.mp4",
-      "works/_web/Visual Design/hand_ilusrtitad_teqnics/stop.mp4": "works/_thumbs/hand-ilusrtitad-teqnics-2.mp4"
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/HIGH Q 1080 HD_ multi.mp4": "works/_thumbs/hand-ilusrtitad-teqnics-b2d1ff5d.mp4",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/IMG_5203.mp4": "works/_thumbs/hand-ilusrtitad-teqnics-b2e0ffc6.mp4",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/IMG_5213.mp4": "works/_thumbs/hand-ilusrtitad-teqnics-4dac8a58.mp4",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/stop.mp4": "works/_thumbs/hand-ilusrtitad-teqnics-8dd6eddb.mp4"
     },
     "media": [
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/1.png",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/2.png",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/3.png",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/4.png",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/5.png",
       "works/_web/Visual Design/hand_ilusrtitad_teqnics/HIGH Q 1080 HD_ multi.mp4",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/IMG_5203.mp4",
+      "works/_web/Visual Design/hand_ilusrtitad_teqnics/IMG_5213.mp4",
       "works/_web/Visual Design/hand_ilusrtitad_teqnics/stop.mp4"
     ],
-    "captions": {}
+    "captions": {
+      "1": "Linoleum prints made throughout the semester in the Hand Illustration Techniques course, which focused on printmaking.",
+      "2": "Flip a Spell: a handmade flipbook that accompanied the final submission. It shows the same witchcraft-themed, shape-shifting animation as the stop-motion video, frame by frame.",
+      "3": "Every frame of the animation, made with the foam printing technique. Each frame has its own printing plate, and together they became the final animation.",
+      "4": "A close-up of the printed animation frames, each made from its own foam plate.",
+      "5": "A close-up of the printed animation frames, each made from its own foam plate.",
+      "6": "The final result, arranged in a playful grid.",
+      "7": "Setting up all the prints on the wall at the university.",
+      "8": "Tote bags I added to the submission. I printed on a variety of materials, including different types of paper and fabric.",
+      "9": "The final shape-shifting animation, on its own."
+    }
   }
 ];

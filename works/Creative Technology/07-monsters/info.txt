@@ -2,9 +2,10 @@ title: Monsters
 year: 2025
 category: Creative Technology
 role: 3D artist
+mute: https://vimeo.com/1163952952, https://vimeo.com/1163953011, https://vimeo.com/1163953039, https://vimeo.com/1163952979
 
 description:
-A digital archive of procedurally generated creatures. This project explores organic forms and synthetic textures using Blender and Three.js.
+Four two-headed monsters, sculpted in 3D as my own interpretation of folk tales from different countries that use fear to tell a story. Like ancient figurines made to frighten and carry a message, each one lives in a setting that reflects the country its tale comes from. The two heads embody conflict, which always begins with more than one choice.
 
 process:
 
@@ -17,3 +18,21 @@ videos:
 3 https://vimeo.com/1163953011
 5 https://vimeo.com/1163953039
 7 https://vimeo.com/1163952979
+
+# each line is a group with its own row in the gallery
+groups:
+https://vimeo.com/1163952952, https://vimeo.com/1163953011, https://vimeo.com/1163953039, https://vimeo.com/1163952979
+02-1.png, 04-Screenshot 2025-09-14 at 12.24.17.png, 06-Screenshot 2025-09-14 at 12.24.26.png, 08-Screenshot 2025-09-14 at 12.25.18 2.png
+af3f5c592f18114953159cdc58de86179427b1a783a26100762d475f3316ebea.png, cfcb1b80f014951031cf248eca77a357763027dc3cf3c9202c5619e3963194c0.png
+
+captions:
+https://vimeo.com/1163952952: Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.
+https://vimeo.com/1163953011: Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.
+https://vimeo.com/1163953039: Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.
+https://vimeo.com/1163952979: Final result: my interpretation of a new monster, a digital figurine created for a folk tale that uses fear to tell its story. Its body movement was matched to the tale, and its setting reflects the landscape of the country the tale comes from.
+02-1.png: The 3D model I sculpted, in its raw form.
+04-Screenshot 2025-09-14 at 12.24.17.png: A raw view of the 3D models in the software.
+06-Screenshot 2025-09-14 at 12.24.26.png: A raw view of the 3D model, showing its separate parts in different colors.
+08-Screenshot 2025-09-14 at 12.25.18 2.png: A raw close-up view of the 3D model.
+af3f5c592f18114953159cdc58de86179427b1a783a26100762d475f3316ebea.png: The original submission, presented during my studies: looping videos on screens, like figurines in a digital museum.
+cfcb1b80f014951031cf248eca77a357763027dc3cf3c9202c5619e3963194c0.png: The original submission, presented during my studies: looping videos on screens, like figurines in a digital museum.

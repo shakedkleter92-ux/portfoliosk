@@ -2,16 +2,26 @@ title: Re-Frame
 year: 2025
 category: Visual Design
 role: Visual design
+mute: https://vimeo.com/1163953145, https://vimeo.com/1163953098
 
 description:
-An experimental interface challenging the concept of "truth" in digital media. Interactive layers of distortion reveal hidden messages.
+An interactive interface about how information is framed. Like a matryoshka, every topic opens into many sources that tell different, sometimes contradictory, and not always reliable sides of the same story, leaving users to question what to believe.
 
 process:
 
 credits:
+Collaboration: Evelyn Borochkin
 
 links:
 
 videos:
 1 https://vimeo.com/1163953145
 3 https://vimeo.com/1163953098
+
+captions:
+https://vimeo.com/1163953145: Our interface shown on a tablet, surrounded by the project's stickers.
+02-IMG_2257.jpg: The label and branding we placed on the wall.
+https://vimeo.com/1163953098: A walkthrough of the interface, which works like a matryoshka. Choosing an image leads to one source that tells one side of a story, and inside each topic are many more sources: varied, sometimes contradictory, and not necessarily reliable. It is all a matter of how information is framed, and of knowing what to believe.
+04-IMG_2258.JPG: Our installation at the project submission, with the interface running, at the School of Design, University of Haifa.
+05-IMG_5807.jpeg: Evelyn Borochkin, my project partner, and I presenting the project at the School of Design, University of Haifa.
+06-Screenshot 2025-08-10 at 15.54.43.png: The opening screen of the interface.

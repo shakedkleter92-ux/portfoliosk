@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=12.48">
+    <link rel="stylesheet" href="style.css?v=14.6">
 </head>
 
 <body>
@@ -31,6 +31,13 @@
         <button type="button" data-category="digital"><span class="long">Digital &amp; Interactive Design</span><span class="short">Digital Design</span></button>
         <button type="button" data-category="creative"><span class="long">Creative Technology</span><span class="short">Creative Tech</span></button>
     </nav>
+
+    <!-- PHONE: the tapped work's text; tapping it (or the work again) opens the work -->
+    <a class="phone-info" id="phone-info" href="#">
+        <span class="phone-info-top"><span class="card-info-title"></span><span class="phone-info-year"></span></span>
+        <span class="phone-info-desc"></span>
+        <span class="phone-info-open">Open project<span class="chase" aria-hidden="true"><span class="arr arr-right"></span><span class="arr arr-right"></span><span class="arr arr-right"></span></span></span>
+    </a>
 
     <!-- HOME: the works float as flat panels in a 3D space.
          Picking a category brings its works forward into a loose grid; the rest drift, blurred, behind. -->
@@ -56,14 +63,6 @@
             <div class="project-scroll">
                 <p class="project-desc" id="project-desc"></p>
                 <p class="project-process" id="project-process"></p>
-                <!-- the hovered image's number + caption (captions: in info.txt) -->
-                <div class="media-note" id="media-note">
-                    <div class="media-note-line">
-                        <span class="media-note-num" id="media-note-num"></span>
-                        <span class="media-note-text" id="media-note-text"></span>
-                        <span class="media-note-sound" id="media-note-sound" hidden>Click for sound</span>
-                    </div>
-                </div>
                 <dl class="project-credits" id="project-credits"></dl>
                 <div class="project-links" id="project-links"></div>
             </div>
@@ -153,8 +152,8 @@
         </nav>
     </footer>
 
-    <script src="works/works.js?v=58cdc19a"></script>
-    <script src="script.js?v=12.26"></script>
+    <script src="works/works.js?v=b01b5d88"></script>
+    <script src="script.js?v=14.4"></script>
 </body>
 
 </html>

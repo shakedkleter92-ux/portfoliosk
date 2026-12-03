@@ -1,8 +1,10 @@
 title: Pixel Maker
-year:
-role:
+year: 2026
+role: Creative coding · Interactive design · App development
+boxed: walkthrough-02-busstop-nightbus-guitar.mp4
 
 description:
+Pixel Maker is an interactive camera application that transforms live video, photos, and uploaded videos into pixel art. Users can experiment with different pixel sizes and choose from a selection of classic pixel art color palettes to create their own visual interpretations. The application was developed through creative coding using Claude.
 
 process:
 
@@ -14,3 +16,7 @@ Try the app: https://shakedkleter92-ux.github.io/pixel-maker/
 videos:
 
 captions:
+Comp 1.mp4: Opening the app and using the live camera: changing the pixel size and the color palette.
+Comp 2.mp4: Trying different color palettes while recording video.
+Comp 3_1.mp4: Uploading an image, choosing a palette, and viewing the results in the app's gallery.
+walkthrough-02-busstop-nightbus-guitar.mp4: A full walkthrough of the app: video, photo and upload modes, and downloading the result.

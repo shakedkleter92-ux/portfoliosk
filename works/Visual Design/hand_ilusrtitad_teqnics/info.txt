@@ -1,6 +1,7 @@
 title: Hand Illustration Techniques
 year: 2026
 role: Printmaking · Stop motion
+featured: yes
 
 description:
 A collection of handmade printmaking and animation experiments developed throughout an illustration techniques course. For the final project, I created a series of relief prints exploring witchcraft symbolism, transforming individually carved and printed frames into a stop-motion animation and a handmade flipbook.
@@ -15,3 +16,12 @@ links:
 videos:
 
 captions:
+1.png: Linoleum prints made throughout the semester in the Hand Illustration Techniques course, which focused on printmaking.
+2.png: Flip a Spell: a handmade flipbook that accompanied the final submission. It shows the same witchcraft-themed, shape-shifting animation as the stop-motion video, frame by frame.
+3.png: Every frame of the animation, made with the foam printing technique. Each frame has its own printing plate, and together they became the final animation.
+4.png: A close-up of the printed animation frames, each made from its own foam plate.
+5.png: A close-up of the printed animation frames, each made from its own foam plate.
+HIGH Q 1080 HD_ multi.mp4: The final result, arranged in a playful grid.
+IMG_5203.mp4: Setting up all the prints on the wall at the university.
+IMG_5213.mp4: Tote bags I added to the submission. I printed on a variety of materials, including different types of paper and fabric.
+stop.mp4: The final shape-shifting animation, on its own.

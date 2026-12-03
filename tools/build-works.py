@@ -22,6 +22,7 @@ Run:  python3 tools/build-works.py
 """
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WORKS_DIR = ROOT / 'works'
 OUTPUT = WORKS_DIR / 'works.js'
 
-IMAGE_EXT = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif'}
+IMAGE_EXT = {'.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif', '.svg'}
 VIDEO_EXT = {'.mp4', '.webm'}  # .mov often won't play in browsers: export as .mp4 or upload to Vimeo
 THUMBS_DIR = WORKS_DIR / '_thumbs'
 THUMB_SIZE = 1200  # longest side of the home-page covers, in pixels
@@ -48,8 +49,8 @@ CATEGORY_NAMES = {
     'creative': 'creative', 'creative technology': 'creative', 'creative tech': 'creative',
 }
 
-SINGLE_KEYS = {'title', 'year', 'category', 'role', 'featured', 'split', 'lead', 'cover'}
-BLOCK_KEYS = {'description', 'process', 'credits', 'links', 'videos', 'captions'}
+SINGLE_KEYS = {'title', 'year', 'category', 'role', 'featured', 'split', 'lead', 'cover', 'boxed', 'mute'}
+BLOCK_KEYS = {'description', 'process', 'credits', 'links', 'videos', 'captions', 'groups'}
 
 
 def natural_key(name):
@@ -94,15 +95,36 @@ def paragraph(lines):
     return '\n'.join(lines).strip()
 
 
+def tag(src):
+    """A short, stable id for an original file (from its path inside works/)."""
+    import hashlib
+    return hashlib.md5(src.relative_to(WORKS_DIR).as_posix().encode('utf-8')).hexdigest()[:8]
+
+
+def fresh(out, src):
+    """A copy is up to date only if it carries its original's exact timestamp, so replacing a
+    file - even with an older one under the same name - always makes a new copy."""
+    return out.exists() and abs(out.stat().st_mtime - src.stat().st_mtime) < 1
+
+
+def stamp(out, src):
+    """Give a new copy its original's timestamp (see fresh)."""
+    t = src.stat().st_mtime
+    os.utime(out, (t, t))
+
+
 def make_thumb(src, slug):
     """Small copy of an image cover for the home page (macOS 'sips'). Falls back to the original."""
     THUMBS_DIR.mkdir(exist_ok=True)
-    out = THUMBS_DIR / f'{slug}.jpg'
+    if src.suffix.lower() == '.svg':      # vector: light already, used as it is
+        return web_copy(src)
+    out = THUMBS_DIR / f'{slug}-{tag(src)}.jpg'
     try:
-        if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        if not fresh(out, src):
             subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '82',
                             '-Z', str(THUMB_SIZE), str(src), '--out', str(out)],
                            check=True, capture_output=True)
+            stamp(out, src)
         return out.relative_to(ROOT).as_posix()
     except Exception:
         return src.relative_to(ROOT).as_posix()
@@ -112,11 +134,12 @@ def make_video_thumb(src, slug):
     """Short, small copy of a video cover for the home page (macOS 'avconvert'):
     the first 8 seconds at 640x480. Falls back to the original."""
     THUMBS_DIR.mkdir(exist_ok=True)
-    out = THUMBS_DIR / f'{slug}.mp4'
+    out = THUMBS_DIR / f'{slug}-{tag(src)}.mp4'   # named after its own video, never its position
     try:
-        if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        if not fresh(out, src):
             subprocess.run(['avconvert', '-s', str(src), '-p', 'Preset640x480', '-o', str(out),
                             '--duration', '8', '--replace'], check=True, capture_output=True, timeout=300)
+            stamp(out, src)
         return out.relative_to(ROOT).as_posix()
     except Exception:
         return src.relative_to(ROOT).as_posix()
@@ -124,24 +147,25 @@ def make_video_thumb(src, slug):
 
 def web_copy(src):
     """A light copy of an image or video for the site, at the same path under works/_web/:
-    videos at 960×540 (.mp4), images at most WEB_IMAGE px (same format; GIFs as they are).
+    videos at 640×480 (.mp4): GitHub Pages caps a site at 1GB, images at most WEB_IMAGE px (same format; GIFs as they are).
     Made once and remade only when the original changes. Falls back to the original."""
     rel_path = src.relative_to(WORKS_DIR)
     is_video = src.suffix.lower() in VIDEO_EXT
     out = WEB_DIR / (rel_path.with_suffix('.mp4') if is_video else rel_path)
     try:
-        if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        if not fresh(out, src):
             out.parent.mkdir(parents=True, exist_ok=True)
             if is_video:
-                subprocess.run(['avconvert', '-s', str(src), '-p', 'Preset960x540', '-o', str(out), '--replace'],
+                subprocess.run(['avconvert', '-s', str(src), '-p', 'Preset640x480', '-o', str(out), '--replace'],
                                check=True, capture_output=True, timeout=1800)
-            elif src.suffix.lower() == '.gif' or src.stat().st_size < 600_000:
+            elif src.suffix.lower() in ('.gif', '.svg') or src.stat().st_size < 600_000:
                 shutil.copy2(src, out)
             else:
                 subprocess.run(['sips', '-Z', str(WEB_IMAGE), str(src), '--out', str(out)],
                                check=True, capture_output=True, timeout=300)
             if out.stat().st_size > src.stat().st_size:   # never heavier than the original
                 shutil.copy2(src, out)
+            stamp(out, src)
         return out.relative_to(ROOT).as_posix()
     except Exception:
         return src.relative_to(ROOT).as_posix()
@@ -203,7 +227,8 @@ def build():
                 pick = lambda key: own.get(key) or info.get(key, '')
                 block = lambda key: own[key] or info[key]
                 works.append({
-                    'slug': slug, 'category': category, 'featured': False,
+                    'slug': slug, 'category': category,
+                    'featured': str(own.get('featured', '')).lower() in {'yes', 'true', '1'},
                     'title': own.get('title') or name.replace('_', ' ').strip(),
                     'year': pick('year'), 'role': pick('role'),
                     'desc': paragraph(block('description')), 'process': paragraph(own['process']),
@@ -212,7 +237,10 @@ def build():
                     'thumbVideo': make_video_thumb(f, slug) if is_vid(f) else None, 'thumbVimeo': None,
                     'coverClips': [make_video_thumb(f, slug)] if is_vid(f) else [], 'coverVimeos': [],
                     'clips': {web_copy(f): make_video_thumb(f, slug)} if is_vid(f) else {},
-                    'media': [web_copy(f)], 'captions': {},
+                    'media': [web_copy(f)],
+                    'mute': [web_copy(f)] if str(own.get('mute') or info.get('mute', '')).strip().lower() in {'yes', 'true', 'all', '1'} else [],
+                    # a split work has one item, so its captions: block is simply that item's caption
+                    'captions': {'1': paragraph(own['captions'])} if paragraph(own['captions']) else {},
                 })
             continue
         media = [web_copy(f) for f in files if f != hero and (is_img(f) or is_vid(f))]
@@ -252,8 +280,8 @@ def build():
         vimeos = [m['vimeo'] for m in media if isinstance(m, dict)]
         # a short, small clip of every video: the gallery squares loop these,
         # the cover plays the first COVER_CLIPS of them in turn
-        all_clips = [make_video_thumb(f, slug if i == 0 else f'{slug}-{i + 1}') for i, f in enumerate(video_files)]
-        gallery_clips = {web_copy(f): c for f, c in zip(video_files, all_clips)}
+        all_clips = [make_video_thumb(f, slug) for f in video_files]
+        gallery_clips = {web_copy(f): c for f, c in zip(video_files, all_clips) if f != hero}
         clips = all_clips[:COVER_CLIPS]
 
         # "cover: <vimeo link or file name>" in info.txt picks the cover: that one plays alone
@@ -263,7 +291,7 @@ def build():
         if chosen_vimeo:
             clips, vimeos = [], [chosen_vimeo]
         elif chosen_file:
-            clips = [make_video_thumb(chosen_file, slug if video_files.index(chosen_file) == 0 else f'{slug}-{video_files.index(chosen_file) + 1}')]
+            clips = [make_video_thumb(chosen_file, slug)]
         elif chosen:
             problems.append(f'{folder.name}: cover "{chosen}" not found')
 
@@ -273,10 +301,11 @@ def build():
             thumb_vimeo = vimeos[0]
         if hero and is_img(hero):
             if thumb_video:
-                media.insert(0, web_copy(hero))   # not the cover any more: keep it in the gallery
+                if web_copy(hero) not in media:   # not the cover any more: keep it in the gallery (once)
+                    media.insert(0, web_copy(hero))
             else:
                 thumb = make_thumb(hero, slug)   # the cover, or the still under a Vimeo cover
-                if chosen:
+                if chosen and web_copy(hero) not in media:
                     media.insert(0, web_copy(hero))   # a cover was picked by hand: the hero stays in the gallery
 
         # "lead: yes" -> the first item sits alone in the gallery's top row;
@@ -300,13 +329,69 @@ def build():
                 for l in info['captions']):
             media.insert(0, web_copy(hero))
 
+        # "groups:" -> one line per group, items separated by commas (file names or Vimeo links).
+        # Each group gets its own row(s) in the gallery, in this order; anything not
+        # listed comes last, as a group of its own
+        group_sizes = []
+        if any(l.strip() for l in info['groups']):
+            left, ordered = list(media), []
+            for line in info['groups']:
+                count = 0
+                for ref in (r.strip() for r in line.split(',') if r.strip()):
+                    vid = re.search(r'vimeo\.com\S*?(\d{6,})', ref)
+                    pick = next((m for m in left if (vid and isinstance(m, dict) and m['vimeo'] == vid.group(1)) or
+                                 (not vid and isinstance(m, str) and m.lower().endswith('/' + ref.lower()))), None)
+                    if pick is None:
+                        problems.append(f'{folder.name}: groups: "{ref}" not found')
+                        continue
+                    left.remove(pick)
+                    ordered.append(pick)
+                    count += 1
+                if count:
+                    group_sizes.append(count)
+            if left:
+                group_sizes.append(len(left))
+            media = ordered + left
+
+        # "boxed: file name" (or several, separated by commas) -> enlarged inside a black square,
+        # for media whose own edges are white and would vanish into the page
+        boxed = []
+        for ref in (r.strip() for r in str(info.get('boxed', '')).split(',') if r.strip()):
+            hit = next((m for m in media if isinstance(m, str) and m.lower().endswith('/' + ref.lower())), None)
+            if hit:
+                boxed.append(hit)
+            else:
+                problems.append(f'{folder.name}: boxed: "{ref}" not found')
+
+        # "mute: yes" -> no sound in any of the work's videos;
+        # "mute: file name, vimeo link" -> only in those
+        mute = []
+        mute_value = str(info.get('mute', '')).strip()
+        if mute_value.lower() in {'yes', 'true', 'all', '1'}:
+            mute = [m['vimeo'] if isinstance(m, dict) else m for m in media]
+        else:
+            for ref in (r.strip() for r in mute_value.split(',') if r.strip()):
+                vid = re.search(r'vimeo\.com\S*?(\d{6,})', ref)
+                hit = vid.group(1) if vid else next((m for m in media if isinstance(m, str) and m.lower().endswith('/' + ref.lower())), None)
+                if hit:
+                    mute.append(hit)
+                else:
+                    problems.append(f'{folder.name}: mute: "{ref}" not found')
+
         # captions: "3: text" (the 3rd image in the gallery) or "poster.png: text"
         captions = {}
         for line in info['captions']:
             if ': ' not in line:
                 continue
             ref, text = (part.strip() for part in line.split(': ', 1))
-            if ref.isdigit():
+            vimeo_ref = re.search(r'vimeo\.com\S*?(\d{6,})', ref)
+            if vimeo_ref:   # "https://vimeo.com/123456789: text" follows the video wherever it moves
+                pos = next((i for i, m in enumerate(media) if isinstance(m, dict) and m['vimeo'] == vimeo_ref.group(1)), None)
+                if pos is None:
+                    problems.append(f'{folder.name}: caption for "{ref}" — no such video in the gallery')
+                else:
+                    captions[str(pos + 1)] = text
+            elif ref.isdigit():
                 captions[str(int(ref))] = text
             else:
                 # "poster.png" or, when two files share a name, "mockups/poster.png"
@@ -322,6 +407,9 @@ def build():
             'slug': slug,
             'category': category,
             'featured': str(info.get('featured', '')).lower() in {'yes', 'true', '1'},
+            'mute': mute,     # videos that play without sound
+            'boxed': boxed,   # enlarged inside a black square
+            'groups': group_sizes,   # how many items in each group (see groups: above)
             'lead': bool(lead),   # first item alone in the top row
             'title': info.get('title') or default_title,
             'year': info.get('year', ''),

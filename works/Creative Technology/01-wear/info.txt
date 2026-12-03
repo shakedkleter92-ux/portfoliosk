@@ -1,6 +1,7 @@
 title: WEAR
 year: 2026
 role: Graduation project
+mute: 11.mp4, 12.mp4, 13.mp4
 featured: yes
 
 description:
@@ -16,3 +17,23 @@ Try the interface: https://shakedkleter92-ux.github.io/worn-out/
 videos:
 
 captions:
+01.png: Laser-etched textile, full piece.
+02.png: Laser-etched textile, full piece.
+04.png: The first stage of my visual language, marked by hand over photographs of worn textures from my routes. I laid a grid over each texture: a full square marks complete wear, a small square marks partial wear, and an empty square marks no wear at all. I then continued the same method digitally.
+5.gif: Work in progress: cutting the printed patterns by hand.
+05.mp4: The digital stage: marking wear on the grid in Illustrator.
+06_inspo_desire_paths.png: Inspiration: Desire Paths, routes worn into the ground by people walking.
+07.mp4: The visual language in motion, over the worn texture it was drawn from.
+08.mp4: Texture and grid side by side, showing the connection between the wear and its marks.
+09.mp4: The grid on its own, without the texture.
+10.mp4: Documentation of my route, from home to my destination.
+10.png: Laser-etched textile strip.
+11.mp4: Interface walkthrough: the opening screen.
+12.mp4: Interface walkthrough: the entry screen, with an explanation of the project.
+13.mp4: Interface walkthrough: scrolling to the second screen, where all the routes open. Each route has a code: R1 stands for Road 1, and HTF, for example, for Home to Family.
+14.mp4: Interface walkthrough: opening a single route, with its texture, grid and mapping layers.
+15.mp4: Interface walkthrough: the mapping layer of a route, and the textures beneath it.
+16.png: Laser-etched textile strips.
+17.png: Laser-etched textile strip.
+lazar.mp4: Laser etching the fabric.
+PAGMAR_SK-79.jpg: The laser-etched textile, held up at full size.

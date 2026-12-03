@@ -2,6 +2,7 @@ title: Clickbait
 year: 2024
 category: Digital & Interactive
 role: UX/UI
+mute: https://vimeo.com/1163952724
 
 description:
 Created in collaboration with Wix, Clickbait is a fictional electro-pop artist with a fully branded digital identity. The project features a responsive website, custom 3D visuals, and themed merchandise, exploring the intersection of branding, web design, and storytelling.
@@ -18,3 +19,13 @@ links:
 
 videos:
 1 https://vimeo.com/1163952724
+
+captions:
+https://vimeo.com/1163952724: A walkthrough of the Clickbait website.
+02-Screenshot 2025-06-13 at 10.07_edited.jpg: Home page detail: the chrome logo and the music player.
+03-Screenshot 2025-06-13 at 10.07.43.png: The home page.
+04-Screenshot 2025-06-13 at 10.16.38.png: The albums section, with links to streaming platforms.
+05-Screenshot 2025-06-13 at 10.16.52.png: The tour section, with custom-designed tickets.
+06-Screenshot 2025-06-13 at 10.16_edited.jpg: The three album covers.
+07-Screenshot 2025-06-13 at 10.17.10.png: Merchandise we created for the fictional artist. The brief was to design a website for a singer of our own invention, so we created everything, from the name and logo to the full identity.
+08-Screenshot 2025-06-13 at 10.07_edited.png: The chrome 3D character, the face of the artist.

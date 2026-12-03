@@ -1,6 +1,7 @@
 title: Man Is a Tree of the Field
 year: 2025
 role: Experimental typography · Visual design
+featured: yes
 
 description:
 An experimental type design project exploring the relationship between landscape and typography. Using aerial photographs of agricultural fields in Israel, I identified letterforms within paths formed around the fields and transformed them into a custom typeface, later used to create a poster.
@@ -17,3 +18,32 @@ videos:
 captions:
 001.png: The full typeface: every letter from Aleph to Tav, final forms included.
 002.png: A poster set in the typeface, spelling the well-known Hebrew phrase "Man is a tree of the field".
+all letters/ain.png: The letter Ayin (ע), found in the paths around agricultural fields.
+all letters/alef.png: The letter Alef (א), found in the paths around agricultural fields.
+all letters/bet.png: The letter Bet (ב), found in the paths around agricultural fields.
+all letters/daled.png: The letter Dalet (ד), found in the paths around agricultural fields.
+all letters/gimel.png: The letter Gimel (ג), found in the paths around agricultural fields.
+all letters/hai.png: The letter He (ה), found in the paths around agricultural fields.
+all letters/hait.png: The letter Het (ח), found in the paths around agricultural fields.
+all letters/kaf.png: The letter Kaf (כ), found in the paths around agricultural fields.
+all letters/kaf_sofit.png: The letter Final Kaf (ך), found in the paths around agricultural fields.
+all letters/kof.png: The letter Qof (ק), found in the paths around agricultural fields.
+all letters/lamed.png: The letter Lamed (ל), found in the paths around agricultural fields.
+all letters/mem.png: The letter Mem (מ), found in the paths around agricultural fields.
+all letters/mem_sofit.png: The letter Final Mem (ם), found in the paths around agricultural fields.
+all letters/non.png: The letter Nun (נ), found in the paths around agricultural fields.
+all letters/non_sofit.png: The letter Final Nun (ן), found in the paths around agricultural fields.
+all letters/pay.png: The letter Pe (פ), found in the paths around agricultural fields.
+all letters/raish.png: The letter Resh (ר), found in the paths around agricultural fields.
+all letters/samech.png: The letter Samekh (ס), found in the paths around agricultural fields.
+all letters/shin.png: The letter Shin (ש), found in the paths around agricultural fields.
+all letters/taf.png: The letter Tav (ת), found in the paths around agricultural fields.
+all letters/tet.png: The letter Tet (ט), found in the paths around agricultural fields.
+all letters/tzadik.png: The letter Tsadi (צ), found in the paths around agricultural fields.
+all letters/tzadik_sofit.png: The letter Final Tsadi (ץ), found in the paths around agricultural fields.
+all letters/vav.png: The letter Vav (ו), found in the paths around agricultural fields.
+all letters/yod.png: The letter Yod (י), found in the paths around agricultural fields.
+all letters/zain.png: The letter Zayin (ז), found in the paths around agricultural fields.
+origin_letters/hai.jpg: The original aerial image in which I found the letter He (ה).
+origin_letters/het.png: The original aerial image in which I found the letter Het (ח).
+origin_letters/taf.jpg: The original aerial image in which I found the letter Tav (ת).

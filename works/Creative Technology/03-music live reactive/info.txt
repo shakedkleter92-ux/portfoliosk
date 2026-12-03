@@ -17,3 +17,14 @@ links:
 videos:
 
 captions:
+1-1920_1080.mp4: Switching between saved presets in the control interface, each one reacting to the music in real time.
+2-1920_1080.mp4: A wireframe flower that shifts color to the music in real time, with and without the kaleidoscope effect.
+3-1920_1080.mp4: Changing the lighting of the scene while the flowers react to the music.
+4-1920_1080.mp4: Turning on the kaleidoscope effect, with colors that change to the music in real time.
+5-1920_1080.mp4: A kaleidoscope of 3D flowers reacting to the music in real time.
+6-1920_1080.mp4: A kaleidoscope of 3D flowers reacting to the music in real time.
+7-1920_1080.mp4: A translucent "ghost" material, with and without the kaleidoscope effect, reacting to the music in real time.
+8-1920_1080.mp4: A gold material, with and without the kaleidoscope effect, reacting to the music in real time.
+9-1920_1080.mp4: Trying different materials on the flowers, including transparent glass.
+IMG_8327.mp4: The system running live on the screens at the wedding, reacting to the music in real time.
+IMG_8329.mp4: The system running live on the screens at the wedding, reacting to the music in real time.

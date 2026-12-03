@@ -11,3 +11,6 @@ Created as part of the Timeline course, exploring AI-assisted animation and moti
 credits:
 
 links:
+
+captions:
+The full film.

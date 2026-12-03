@@ -1,6 +1,7 @@
 title: Particle Systems
 year: 2026
 role: Creative coding · Interactive experiments
+mute: matrix.mp4
 
 description:
 An ongoing series of code-based experiments exploring particle systems and interactive behaviors through simulated physics. Investigating how particles interact, move, and respond to different materials and physical properties in a digital environment.
@@ -14,3 +15,7 @@ links:
 videos:
 
 captions:
+matrix.mp4: A live image of me, made entirely of particles. MediaPipe tracks my hands through the camera, and the particles respond to their movement in real time.
+sand.mp4: Sand, recreated in code with particles. It responds in real time to hand movements tracked through the camera with MediaPipe.
+water2.mp4: Clear water, recreated in code with particles. It responds in real time to hand movements tracked through the camera with MediaPipe.
+water.mp4: Dark, reflective water, recreated in code with particles. It responds in real time to hand movements tracked through the camera with MediaPipe.

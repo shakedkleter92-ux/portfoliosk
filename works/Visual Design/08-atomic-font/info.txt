@@ -20,3 +20,25 @@ captions:
 01.jpg: Type specimen poster for the Atomic Font.
 2: Motion study: the Hebrew word for "crash!", animated with the font's letter system.
 3: Motion study: the Hebrew word for "boom!", animated with the font's letter system.
+letters with grid/א.svg: The letter Alef (א) on the circular grid.
+letters with grid/ב.svg: The letter Bet (ב) on the circular grid.
+letters with grid/ג.svg: The letter Gimel (ג) on the circular grid.
+letters with grid/ד.svg: The letter Dalet (ד) on the circular grid.
+letters with grid/ה.svg: The letter He (ה) on the circular grid.
+letters with grid/ו.svg: The letter Vav (ו) on the circular grid.
+letters with grid/ז.svg: The letter Zayin (ז) on the circular grid.
+letters with grid/ח (2).svg: The letter Het (ח) on the circular grid.
+letters with grid/ט.svg: The letter Tet (ט) on the circular grid.
+letters with grid/י.svg: The letter Yod (י) on the circular grid.
+letters with grid/כ.svg: The letter Kaf (כ) on the circular grid.
+letters with grid/ל.svg: The letter Lamed (ל) on the circular grid.
+letters with grid/מ.svg: The letter Mem (מ) on the circular grid.
+letters with grid/נ.svg: The letter Nun (נ) on the circular grid.
+letters with grid/ס.svg: The letter Samekh (ס) on the circular grid.
+letters with grid/ע.svg: The letter Ayin (ע) on the circular grid.
+letters with grid/פ.svg: The letter Pe (פ) on the circular grid.
+letters with grid/צ.svg: The letter Tsadi (צ) on the circular grid.
+letters with grid/ק.svg: The letter Qof (ק) on the circular grid.
+letters with grid/ר.svg: The letter Resh (ר) on the circular grid.
+letters with grid/ש.svg: The letter Shin (ש) on the circular grid.
+letters with grid/ת.svg: The letter Tav (ת) on the circular grid.

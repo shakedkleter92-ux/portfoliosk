@@ -11,6 +11,7 @@ Local preview server for the portfolio.
 
 import functools
 import http.server
+import re
 import sys
 from pathlib import Path
 
@@ -38,7 +39,42 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 print('  ! ' + p)
         super().do_GET()
 
+    def send_head(self):
+        """Serve part of a file when the browser asks for it (videos need this to jump to a
+        point in the middle; GitHub Pages does it too)."""
+        want = re.match(r'bytes=(\d*)-(\d*)$', self.headers.get('Range', ''))
+        path = Path(self.translate_path(self.path))
+        if not want or not path.is_file() or not (want.group(1) or want.group(2)):
+            return super().send_head()
+        size = path.stat().st_size
+        if want.group(1):
+            start, end = int(want.group(1)), min(int(want.group(2) or size - 1), size - 1)
+        else:
+            start, end = max(0, size - int(want.group(2))), size - 1
+        if start > end:
+            self.send_error(416)
+            return None
+        self.send_response(206)
+        self.send_header('Content-Type', self.guess_type(str(path)))
+        self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.send_header('Content-Length', str(end - start + 1))
+        self.end_headers()
+        with open(path, 'rb') as f:
+            f.seek(start)
+            left = end - start + 1
+            try:
+                while left > 0 and self.command != 'HEAD':
+                    chunk = f.read(min(1 << 18, left))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    left -= len(chunk)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # the browser had enough
+        return None
+
     def end_headers(self):
+        self.send_header('Accept-Ranges', 'bytes')
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
         super().end_headers()
 
@@ -49,4 +85,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     handler = functools.partial(Handler, directory=str(ROOT))
     print(f'Portfolio running at http://localhost:{PORT}  (Ctrl+C to stop)')
+    http.server.ThreadingHTTPServer.request_queue_size = 128  # the home page asks for many videos at once
     http.server.ThreadingHTTPServer(('', PORT), handler).serve_forever()
