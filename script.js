@@ -815,7 +815,7 @@ function renderProject(work) {
     $('#project-next').replaceChildren(document.createTextNode('Next project'), arrow('right'));
     $('#project-next').title = next.title;
 
-    fitCredits();
+    fitProject();
     buildGallery(work);
 }
 
@@ -827,8 +827,21 @@ function fitCredits() {
         while (dd.scrollWidth > dd.clientWidth && size > (dd.id ? 15 : 9.5)) { size -= 0.25; dd.style.fontSize = `${size}px`; }
     });
 }
-document.fonts.ready.then(fitCredits);
-window.addEventListener('resize', fitCredits);
+
+// a work's text never scrolls on a computer: when it's too tall for its column, first the
+// space between the paragraphs shrinks, then the lines get closer, then the letters smaller
+function fitText() {
+    const box = document.querySelector('.project-scroll');
+    ['gap', 'fontSize', 'lineHeight'].forEach((k) => { box.style[k] = ''; });
+    if (innerWidth <= 760) return;
+    const tooTall = () => box.scrollHeight > box.clientHeight + 1;
+    for (let gap = 11; gap >= 6 && tooTall(); gap--) box.style.gap = `${gap}px`;
+    for (let lh = 1.46; lh >= 1.34 && tooTall(); lh -= 0.04) box.style.lineHeight = lh;
+    for (let size = 11.75; size >= 9.5 && tooTall(); size -= 0.25) box.style.fontSize = `${size}px`;
+}
+const fitProject = () => { if (current.work) { fitCredits(); fitText(); } };
+document.fonts.ready.then(() => fitProject());
+window.addEventListener('resize', fitProject);
 
 function buildGallery(work) {
     const box = $('#gallery');

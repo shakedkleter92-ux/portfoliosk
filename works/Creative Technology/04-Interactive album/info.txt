@@ -20,7 +20,6 @@ videos:
 captions:
 https://vimeo.com/1163953230: Using the interface in real time with touch-free hand gestures. MediaPipe technology detects the skeleton of the hand, and its movements make the selections in the digital interface.
 1.png: The code behind the interface, with the album's track list.
-1.mp4: The improved interface in action: choosing tracks and moving the particles with both hands, tracked in real time.
 2.mp4: The improved interface in action: the visuals take on changing forms while both hands control the music.
 3.mp4: The improved interface in action: moving between tracks, each with its own visuals, using hand gestures alone.
 hero.png: The interface, with the album's tracks arranged in a circle around the center.

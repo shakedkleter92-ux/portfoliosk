@@ -873,3 +873,7 @@ body[data-view='project'] { --paper: #000; --ink: #fff; --muted: #9a9a9a; --line
 /* the gallery inside a work is in colour all the time, on every screen */
 .g-media img, .g-media video, .g-media iframe,
 .g-focus-media img, .g-focus-media video, .g-focus-media iframe { filter: none; }
+
+/* no scrollbar beside a work's text (script.js makes it fit) */
+.project-scroll { scrollbar-width: none; padding-right: 0; }
+.project-scroll::-webkit-scrollbar { display: none; }

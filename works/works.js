@@ -252,16 +252,14 @@ window.WORKS = [
       "Try it yourself": "https://shakedkleter92-ux.github.io/InteractiveAlbum_InfectedMushroom/"
     },
     "thumb": null,
-    "thumbVideo": "works/_thumbs/interactive-album-27b53594.mp4",
+    "thumbVideo": "works/_thumbs/interactive-album-0a17d245.mp4",
     "thumbVimeo": null,
     "coverClips": [
-      "works/_thumbs/interactive-album-27b53594.mp4",
       "works/_thumbs/interactive-album-0a17d245.mp4",
       "works/_thumbs/interactive-album-1bb56982.mp4"
     ],
     "coverVimeos": [],
     "clips": {
-      "works/_web/Creative Technology/04-Interactive album/1.mp4": "works/_thumbs/interactive-album-27b53594.mp4",
       "works/_web/Creative Technology/04-Interactive album/2.mp4": "works/_thumbs/interactive-album-0a17d245.mp4",
       "works/_web/Creative Technology/04-Interactive album/3.mp4": "works/_thumbs/interactive-album-1bb56982.mp4"
     },
@@ -270,17 +268,15 @@ window.WORKS = [
       {
         "vimeo": "1163953230"
       },
-      "works/_web/Creative Technology/04-Interactive album/1.mp4",
       "works/_web/Creative Technology/04-Interactive album/1.png",
       "works/_web/Creative Technology/04-Interactive album/2.mp4",
       "works/_web/Creative Technology/04-Interactive album/3.mp4"
     ],
     "captions": {
       "2": "Using the interface in real time with touch-free hand gestures. MediaPipe technology detects the skeleton of the hand, and its movements make the selections in the digital interface.",
-      "4": "The code behind the interface, with the album's track list.",
-      "3": "The improved interface in action: choosing tracks and moving the particles with both hands, tracked in real time.",
-      "5": "The improved interface in action: the visuals take on changing forms while both hands control the music.",
-      "6": "The improved interface in action: moving between tracks, each with its own visuals, using hand gestures alone.",
+      "3": "The code behind the interface, with the album's track list.",
+      "4": "The improved interface in action: the visuals take on changing forms while both hands control the music.",
+      "5": "The improved interface in action: moving between tracks, each with its own visuals, using hand gestures alone.",
       "1": "The interface, with the album's tracks arranged in a circle around the center."
     }
   },
@@ -560,8 +556,7 @@ window.WORKS = [
     "process": "Creating Clickbait allowed us to invent an entire world — from the artist's sound and image to every touchpoint of their digital presence. The project became a playground for experimentation: chrome textures, glitchy typography, surreal compositions, and bold UI interactions.",
     "credits": {
       "Collaboration": "Omer Shoshan",
-      "Company": "Wix",
-      "Instructor": "Ronit Raziel"
+      "Company": "Wix"
     },
     "links": {},
     "thumb": "works/_thumbs/clickbait-32081936.jpg",
