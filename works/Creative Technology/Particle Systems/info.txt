@@ -1,6 +1,7 @@
 title: Particle Systems
 year: 2026
 role: Creative coding · Interactive experiments
+featured: yes
 mute: matrix.mp4
 
 description:

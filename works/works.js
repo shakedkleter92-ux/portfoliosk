@@ -346,7 +346,7 @@ window.WORKS = [
   {
     "slug": "particle-systems",
     "category": "creative",
-    "featured": false,
+    "featured": true,
     "mute": [
       "works/_web/Creative Technology/Particle Systems/matrix.mp4"
     ],
