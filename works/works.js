@@ -516,7 +516,9 @@ window.WORKS = [
     "coverVimeos": [
       "1163952661"
     ],
-    "clips": {},
+    "clips": {
+      "works/_web/Digital & Interactive Design/06-looney-gov/loonygov.mp4": "works/_thumbs/looney-gov-c85cb24c.mp4"
+    },
     "media": [
       "works/_web/Digital & Interactive Design/06-looney-gov/hero.png",
       {
@@ -524,14 +526,16 @@ window.WORKS = [
       },
       "works/_web/Digital & Interactive Design/06-looney-gov/01.png",
       "works/_web/Digital & Interactive Design/06-looney-gov/02.png",
-      "works/_web/Digital & Interactive Design/06-looney-gov/03.png"
+      "works/_web/Digital & Interactive Design/06-looney-gov/03.png",
+      "works/_web/Digital & Interactive Design/06-looney-gov/loonygov.mp4"
     ],
     "captions": {
       "1": "The opening screen.",
       "2": "A simulation of the interface itself.",
       "3": "The process: I first illustrated the politicians, then used a node-based workflow with prompts to merge them with elements of Looney Tunes characters.",
       "4": "A screenshot from the interface.",
-      "5": "The code behind the interface."
+      "5": "The code behind the interface.",
+      "6": "A walkthrough of the interface: choosing a politician reveals their Looney Tunes version in the center."
     }
   },
   {
